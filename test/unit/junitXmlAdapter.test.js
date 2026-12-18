@@ -147,3 +147,32 @@ test('does not silently accept unsupported Surefire rerunFailure elements', () =
     '<testsuite name="s"><testcase name="a"><rerunFailure/></testcase></testsuite>', 'r'),
   /Unsupported/);
 });
+
+test('accepts testcase-level properties in Maestro-style JUnit XML', () => {
+  // Synthetic representative data, not captured from a real Maestro execution.
+  const xml = '<testsuite name="mobile checkout" tests="2" failures="1" errors="0" skipped="0">' +
+    '<testcase name="successful payment" classname="checkout" file="flows/checkout.yaml" time="1.25">' +
+    '<properties><property name="platform" value="android"/>' +
+    '<property name="device" value="emulator"/></properties></testcase>' +
+    '<testcase name="rejected payment" classname="checkout" file="flows/checkout.yaml">' +
+    '<properties><property name="platform" value="android"/></properties>' +
+    '<failure message="expected error"/></testcase></testsuite>';
+  assert.deepEqual(junitXmlToRecords(xml, 'maestro-ci-1'), [
+    { testId: 'mobile checkout :: checkout :: successful payment', runId: 'maestro-ci-1',
+      outcome: 'passed', durationMs: 1250 },
+    { testId: 'mobile checkout :: checkout :: rejected payment', runId: 'maestro-ci-1',
+      outcome: 'failed' }
+  ]);
+});
+
+test('rejects malformed testcase property structures instead of silently accepting them', () => {
+  assert.throws(() => junitXmlToRecords(
+    '<testsuite name="s"><testcase name="a"><properties><unknown/></properties></testcase></testsuite>', 'r'),
+  /Unsupported/);
+  assert.throws(() => junitXmlToRecords(
+    '<testsuite name="s"><testcase name="a"><properties>unsafe text</properties></testcase></testsuite>', 'r'),
+  /text inside properties/);
+  assert.throws(() => junitXmlToRecords(
+    '<testsuite name="s"><testcase name="a"><property name="x"/></testcase></testsuite>', 'r'),
+  /Unsupported/);
+});
