@@ -55,7 +55,11 @@ function junitXmlToRecords(xml, runId) {
       const allowed = {
         testsuites: ['testsuite'],
         testsuite: ['testcase', 'properties', 'system-out', 'system-err'],
-        testcase: ['failure', 'error', 'skipped', 'flakyFailure', 'system-out', 'system-err'],
+        testcase: ['failure', 'error', 'skipped', 'flakyFailure', 'flakyError', 'rerunFailure', 'rerunError', 'properties', 'system-out', 'system-err'],
+        flakyFailure: ['system-out', 'system-err'],
+        flakyError: ['system-out', 'system-err'],
+        rerunFailure: ['system-out', 'system-err'],
+        rerunError: ['system-out', 'system-err'],
         properties: ['property']
       };
       if (!(allowed[parent.name] || []).includes(name)) {
@@ -76,14 +80,25 @@ function junitXmlToRecords(xml, runId) {
       if (attrs.classname !== undefined) required(attrs.classname, 'testcase classname');
       entry.marker = null;
       entry.flakyFailures = 0;
+      entry.rerunFailures = 0;
       entry.suite = parent;
     }
-    if (name === 'flakyFailure') {
-      if (parent.marker !== null) throw new Error('Conflicting JUnit testcase outcome markers');
+    if (name === 'flakyFailure' || name === 'flakyError') {
+      if (parent.marker !== null || parent.rerunFailures) {
+        throw new Error('Conflicting JUnit testcase outcome markers');
+      }
       parent.flakyFailures++;
     }
+    if (name === 'rerunFailure' || name === 'rerunError') {
+      if (parent.flakyFailures || parent.marker === 'skipped') {
+        throw new Error('Conflicting JUnit testcase outcome markers');
+      }
+      parent.rerunFailures++;
+    }
     if (['failure', 'error', 'skipped'].includes(name)) {
-      if (parent.flakyFailures) throw new Error('Conflicting JUnit testcase outcome markers');
+      if (parent.flakyFailures || (parent.rerunFailures && name === 'skipped')) {
+        throw new Error('Conflicting JUnit testcase outcome markers');
+      }
       if (parent.marker !== null) throw new Error('Conflicting JUnit testcase outcome markers');
       parent.marker = name;
     }
@@ -93,6 +108,9 @@ function junitXmlToRecords(xml, runId) {
     const entry = stack.pop();
     if (!entry || entry.name !== tag.name) throw new Error('Malformed JUnit XML nesting');
     if (entry.name === 'testcase') {
+      if (entry.rerunFailures && entry.marker !== 'failure' && entry.marker !== 'error') {
+        throw new Error('JUnit rerunFailure/rerunError requires an initial failure or error marker');
+      }
       const suite = entry.suite;
       const id = suite.attrs.name.trim() + ' :: ' +
         (entry.attrs.classname ? entry.attrs.classname.trim() : suite.attrs.name.trim()) +
@@ -107,6 +125,10 @@ function junitXmlToRecords(xml, runId) {
         record.flaky = true;
         record.attemptCount = entry.flakyFailures + 1;
         record.retryCount = entry.flakyFailures;
+      }
+      if (entry.rerunFailures) {
+        record.attemptCount = entry.rerunFailures + 1;
+        record.retryCount = entry.rerunFailures;
       }
       if (entry.attrs.time !== undefined) {
         const raw = entry.attrs.time;
