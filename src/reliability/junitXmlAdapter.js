@@ -55,7 +55,7 @@ function junitXmlToRecords(xml, runId) {
       const allowed = {
         testsuites: ['testsuite'],
         testsuite: ['testcase', 'properties', 'system-out', 'system-err'],
-        testcase: ['failure', 'error', 'skipped', 'flakyFailure', 'system-out', 'system-err'],
+        testcase: ['failure', 'error', 'skipped', 'flakyFailure', 'properties', 'system-out', 'system-err'],
         properties: ['property']
       };
       if (!(allowed[parent.name] || []).includes(name)) {
