@@ -1,0 +1,99 @@
+name: Maestro Android report validation
+on:
+  push:
+    branches: [validation/maestro-android-smoke]
+permissions:
+  contents: read
+concurrency:
+  group: maestro-android-validation
+  cancel-in-progress: true
+jobs:
+  android-report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.19.0'
+      - name: Install toolkit and verified Maestro release
+        shell: bash
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          mkdir -p "$RUNNER_TEMP/maestro-ci"
+          cd "$RUNNER_TEMP/maestro-ci"
+          release=https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.14.0
+          curl --fail --silent --show-error --location --max-time 120 "$release/maestro.zip" -o maestro.zip
+          curl --fail --silent --show-error --location --max-time 30 "$release/checksums_sha256.txt" -o checksums_sha256.txt
+          grep -E '[[:blank:]]\*?maestro\.zip$' checksums_sha256.txt | sha256sum -c -
+          unzip -q maestro.zip
+          echo "$PWD/maestro/bin" >> "$GITHUB_PATH"
+      - name: Install and start Android emulator
+        shell: bash
+        run: |
+          image='system-images;android-34;google_apis;x86_64'
+          sudo chmod a+rw /dev/kvm
+          sdkmanager "$image" emulator platform-tools
+          echo no | avdmanager create avd -n maestro-smoke -k "$image" --force
+          emulator -avd maestro-smoke -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim -no-snapshot -no-metrics >"$RUNNER_TEMP/emulator.log" 2>&1 &
+          timeout 360 bash -c 'adb wait-for-device; until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 4; done' || { tail -60 "$RUNNER_TEMP/emulator.log"; exit 1; }
+          adb shell input keyevent 82
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb shell pm path com.android.settings
+      - name: Run the same flow with pass and failure
+        env:
+          MAESTRO_CLI_NO_ANALYTICS: '1'
+          MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED: 'true'
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/flow" validation-reports
+          flow="$RUNNER_TEMP/flow/settings.yaml"
+          cat > "$flow" <<'FLOW'
+          appId: com.android.settings
+          name: Android Settings validation
+          tags:
+            - release-validation
+          ---
+          - launchApp
+          - assertVisible: "Network & internet"
+          FLOW
+          maestro --version
+          adb shell getprop ro.build.version.sdk
+          maestro test --format junit --output "$PWD/validation-reports/pass.xml" "$flow"
+          sed -i 's/Network \& internet/MAESTRO_CONTROLLED_FAILURE_63991/' "$flow"
+          code=0
+          maestro test --format junit --output "$PWD/validation-reports/fail.xml" "$flow" || code=$?
+          test "$code" -ne 0
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          p = ET.parse("validation-reports/pass.xml").findall(".//testcase")
+          f = ET.parse("validation-reports/fail.xml").findall(".//testcase")
+          assert len(p) == len(f) == 1 and p[0].get("name") == f[0].get("name")
+          assert p[0].find("failure") is None
+          failure = f[0].find("failure")
+          assert failure is not None and "MAESTRO_CONTROLLED_FAILURE_63991" in ET.tostring(failure, encoding="unicode")
+          PY
+          npm run --silent analyze:batch -- junit maestro-pass validation-reports/pass.xml maestro-fail validation-reports/fail.xml > validation-reports/batch.json
+          node - <<'JS'
+          const assert = require('node:assert/strict');
+          const rows = require('./validation-reports/batch.json');
+          assert.equal(rows.length, 1);
+          const { testId, passed, failed, classification, missingRuns } = rows[0];
+          assert.equal(passed, 1);
+          assert.equal(failed, 1);
+          assert.equal(classification, 'mixed-outcomes');
+          assert.deepEqual(missingRuns, []);
+          console.log(JSON.stringify({ testId, passed, failed, classification, missingRuns }, null, 2));
+          JS
+      - name: Upload Android reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: maestro-android-junit
+          path: validation-reports/
+          if-no-files-found: ignore
+          retention-days: 7
