@@ -144,7 +144,7 @@ test('rejects conflicting Surefire retry and terminal markers', () => {
 
 test('reads Surefire flakyError as a passed test with retry evidence', () => {
   const xml = '<testsuite name="mobile" tests="1" errors="0">' +
-    '<testcase name="opens app"><flakyError><system-out>initial crash</system-out></flakyError>' +
+    '<testcase name="opens app"><flakyError><stackTrace>initial crash</stackTrace><system-out>initial crash</system-out></flakyError>' +
     '<flakyFailure/></testcase></testsuite>';
   assert.deepEqual(junitXmlToRecords(xml, 'run-1'), [{
     testId: 'mobile :: mobile :: opens app', runId: 'run-1', outcome: 'passed',
@@ -154,7 +154,7 @@ test('reads Surefire flakyError as a passed test with retry evidence', () => {
 
 test('reads Surefire final failures and reruns without reporting false passes', () => {
   const xml = '<testsuites tests="2" failures="1" errors="1"><testsuite name="service" tests="2" failures="1" errors="1">' +
-    '<testcase name="api"><failure message="first"/><rerunFailure><system-err>still bad</system-err></rerunFailure>' +
+    '<testcase name="api"><failure message="first"/><rerunFailure><stackTrace>still bad</stackTrace><system-err>still bad</system-err></rerunFailure>' +
     '<rerunError/></testcase>' +
     '<testcase name="db"><error/><rerunError/></testcase></testsuite></testsuites>';
   assert.deepEqual(junitXmlToRecords(xml, 'r'), [
@@ -185,4 +185,33 @@ test('rejects malformed retry markers rather than assuming success', () => {
   assert.throws(() => junitXmlToRecords(
     '<testsuite name="s"><testcase name="a"><properties>invalid text</properties></testcase></testsuite>', 'r'),
   /text inside properties/);
+});
+
+test('accepts testcase-level properties in Maestro-style JUnit XML', () => {
+  // Synthetic representative data, not captured from a real Maestro execution.
+  const xml = '<testsuite name="mobile checkout" tests="2" failures="1" errors="0" skipped="0">' +
+    '<testcase name="successful payment" classname="checkout" file="flows/checkout.yaml" time="1.25">' +
+    '<properties><property name="platform" value="android"/>' +
+    '<property name="device" value="emulator"/></properties></testcase>' +
+    '<testcase name="rejected payment" classname="checkout" file="flows/checkout.yaml">' +
+    '<properties><property name="platform" value="android"/></properties>' +
+    '<failure message="expected error"/></testcase></testsuite>';
+  assert.deepEqual(junitXmlToRecords(xml, 'maestro-ci-1'), [
+    { testId: 'mobile checkout :: checkout :: successful payment', runId: 'maestro-ci-1',
+      outcome: 'passed', durationMs: 1250 },
+    { testId: 'mobile checkout :: checkout :: rejected payment', runId: 'maestro-ci-1',
+      outcome: 'failed' }
+  ]);
+});
+
+test('rejects malformed testcase property structures instead of silently accepting them', () => {
+  assert.throws(() => junitXmlToRecords(
+    '<testsuite name="s"><testcase name="a"><properties><unknown/></properties></testcase></testsuite>', 'r'),
+  /Unsupported/);
+  assert.throws(() => junitXmlToRecords(
+    '<testsuite name="s"><testcase name="a"><properties>unsafe text</properties></testcase></testsuite>', 'r'),
+  /text inside properties/);
+  assert.throws(() => junitXmlToRecords(
+    '<testsuite name="s"><testcase name="a"><property name="x"/></testcase></testsuite>', 'r'),
+  /Unsupported/);
 });

@@ -59,9 +59,11 @@ npm run analyze -- converted.json
 JUnit XML (restricted subset):
 
 ```bash
-npm run junit:convert -- run-001 examples/sample-junit-report.xml > converted.json
+npm run --silent junit:convert -- run-001 examples/sample-junit-report.xml > converted.json
 npm run analyze -- converted.json
 ```
+
+For Maestro JUnit XML report compatibility and limitations, see the [Maestro interoperability guide](docs/maestro-junit.md). Maestro-generated reports have **not yet been validated** against this converter; use the sample only for initial evaluation.
 
 See the [JUnit XML format and safety guide](docs/junit-xml-adapter.md), [Playwright format guide](docs/playwright-json-adapter.md) and [Jest format guide](docs/jest-json-adapter.md). Conversions support only the documented fields and reporter structures. Do not assume compatibility with every version of either tool.
 

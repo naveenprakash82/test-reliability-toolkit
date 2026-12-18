@@ -56,10 +56,10 @@ function junitXmlToRecords(xml, runId) {
         testsuites: ['testsuite'],
         testsuite: ['testcase', 'properties', 'system-out', 'system-err'],
         testcase: ['failure', 'error', 'skipped', 'flakyFailure', 'flakyError', 'rerunFailure', 'rerunError', 'properties', 'system-out', 'system-err'],
-        flakyFailure: ['system-out', 'system-err'],
-        flakyError: ['system-out', 'system-err'],
-        rerunFailure: ['system-out', 'system-err'],
-        rerunError: ['system-out', 'system-err'],
+        flakyFailure: ['stackTrace', 'system-out', 'system-err'],
+        flakyError: ['stackTrace', 'system-out', 'system-err'],
+        rerunFailure: ['stackTrace', 'system-out', 'system-err'],
+        rerunError: ['stackTrace', 'system-out', 'system-err'],
         properties: ['property']
       };
       if (!(allowed[parent.name] || []).includes(name)) {
