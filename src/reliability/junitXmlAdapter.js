@@ -111,6 +111,18 @@ function junitXmlToRecords(xml, runId) {
       if (entry.rerunFailures && entry.marker !== 'failure' && entry.marker !== 'error') {
         throw new Error('JUnit rerunFailure/rerunError requires an initial failure or error marker');
       }
+      // Never silently score a reporter-marked nonpassing testcase as a pass.
+      // The structural outcome remains authoritative; disagreeing status is rejected.
+      if (entry.attrs.status !== undefined) {
+        const status = entry.attrs.status.trim().toLowerCase();
+        const reported = status === 'failed' || status === 'failure' || status === 'error' ? 'failed'
+          : status === 'skipped' || status === 'skip' ? 'skipped' : null;
+        const actual = entry.marker === 'failure' || entry.marker === 'error' ? 'failed'
+          : entry.marker === 'skipped' ? 'skipped' : 'passed';
+        if (reported && reported !== actual) {
+          throw new Error('JUnit testcase status disagrees with outcome markers');
+        }
+      }
       const suite = entry.suite;
       const id = suite.attrs.name.trim() + ' :: ' +
         (entry.attrs.classname ? entry.attrs.classname.trim() : suite.attrs.name.trim()) +
