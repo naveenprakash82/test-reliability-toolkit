@@ -30,7 +30,7 @@ npm run analyze:batch -- junit \
 
 - The JUnit adapter accepts a single `<testsuite>` or a `<testsuites>` root containing direct named suites, with named `<testcase>` entries.
 - Optional `<properties><property ... /></properties>` blocks are accepted at suite or testcase level and ignored for scoring, as are `file` and `id` attributes.
-- Only a direct `<failure>`, `<error>`, or `<skipped>` determines a nonpassing result. A `status` attribute alone is not interpreted.
+- Only a direct `<failure>`, `<error>`, or `<skipped>` determines a nonpassing result. If a testcase's `status` attribute explicitly indicates `failed`, `error`, or `skipped` but contradicts these elements, conversion fails rather than silently calling the test passed. Other status values are not used for outcome.
 - A test's identity is built from suite name, classname (or suite name), and testcase name. These values must remain stable across runs. Two tests with identical derived IDs in the same report are rejected.
 - The parser does not reconstruct Maestro retry attempts from report metadata and does not inspect Maestro screenshots, videos, or debug traces.
 - For comprehensive supported fields, security restrictions, and input limits, see [JUnit XML adapter](junit-xml-adapter.md).

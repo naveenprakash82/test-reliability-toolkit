@@ -215,3 +215,25 @@ test('rejects malformed testcase property structures instead of silently accepti
     '<testsuite name="s"><testcase name="a"><property name="x"/></testcase></testsuite>', 'r'),
   /Unsupported/);
 });
+
+
+test('rejects status-only failures or skips rather than silently reporting success', () => {
+  assert.throws(() => junitXmlToRecords(
+    '<testsuite name="s"><testcase name="a" status="failed"/></testsuite>', 'r'),
+  /status disagrees/);
+  assert.throws(() => junitXmlToRecords(
+    '<testsuite name="s"><testcase name="a" status="ERROR"/></testsuite>', 'r'),
+  /status disagrees/);
+  assert.throws(() => junitXmlToRecords(
+    '<testsuite name="s"><testcase name="a" status="skipped"/></testsuite>', 'r'),
+  /status disagrees/);
+});
+
+test('accepts corroborating testcase status and rejects contradictory status', () => {
+  const xml = '<testsuite name="s"><testcase name="a" status="failed"><failure/></testcase>' +
+    '<testcase name="b" status="skipped"><skipped/></testcase></testsuite>';
+  assert.deepEqual(junitXmlToRecords(xml, 'r').map(r => r.outcome), ['failed', 'skipped']);
+  assert.throws(() => junitXmlToRecords(
+    '<testsuite name="s"><testcase name="a" status="failed"><skipped/></testcase></testsuite>', 'r'),
+  /status disagrees/);
+});
