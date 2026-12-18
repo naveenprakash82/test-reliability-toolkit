@@ -142,8 +142,76 @@ test('rejects conflicting Surefire retry and terminal markers', () => {
   /Conflicting/);
 });
 
-test('does not silently accept unsupported Surefire rerunFailure elements', () => {
+test('reads Surefire flakyError as a passed test with retry evidence', () => {
+  const xml = '<testsuite name="mobile" tests="1" errors="0">' +
+    '<testcase name="opens app"><flakyError><stackTrace>initial crash</stackTrace><system-out>initial crash</system-out></flakyError>' +
+    '<flakyFailure/></testcase></testsuite>';
+  assert.deepEqual(junitXmlToRecords(xml, 'run-1'), [{
+    testId: 'mobile :: mobile :: opens app', runId: 'run-1', outcome: 'passed',
+    flaky: true, attemptCount: 3, retryCount: 2
+  }]);
+});
+
+test('reads Surefire final failures and reruns without reporting false passes', () => {
+  const xml = '<testsuites tests="2" failures="1" errors="1"><testsuite name="service" tests="2" failures="1" errors="1">' +
+    '<testcase name="api"><failure message="first"/><rerunFailure><stackTrace>still bad</stackTrace><system-err>still bad</system-err></rerunFailure>' +
+    '<rerunError/></testcase>' +
+    '<testcase name="db"><error/><rerunError/></testcase></testsuite></testsuites>';
+  assert.deepEqual(junitXmlToRecords(xml, 'r'), [
+    { testId: 'service :: service :: api', runId: 'r', outcome: 'failed', attemptCount: 3, retryCount: 2 },
+    { testId: 'service :: service :: db', runId: 'r', outcome: 'failed', attemptCount: 2, retryCount: 1 }
+  ]);
+});
+
+test('allows testcase properties without affecting outcome', () => {
+  const xml = '<testsuite name="pytest" tests="1"><testcase name="case">' +
+    '<properties><property name="owner" value="qa"/></properties></testcase></testsuite>';
+  assert.equal(junitXmlToRecords(xml, 'r')[0].outcome, 'passed');
+});
+
+test('rejects malformed retry markers rather than assuming success', () => {
   assert.throws(() => junitXmlToRecords(
     '<testsuite name="s"><testcase name="a"><rerunFailure/></testcase></testsuite>', 'r'),
+  /requires an initial failure/);
+  assert.throws(() => junitXmlToRecords(
+    '<testsuite name="s"><testcase name="a"><skipped/><rerunError/></testcase></testsuite>', 'r'),
+  /Conflicting/);
+  assert.throws(() => junitXmlToRecords(
+    '<testsuite name="s"><testcase name="a"><flakyError/><failure/></testcase></testsuite>', 'r'),
+  /Conflicting/);
+  assert.throws(() => junitXmlToRecords(
+    '<testsuite name="s"><testcase name="a"><failure/><rerunError/><flakyFailure/></testcase></testsuite>', 'r'),
+  /Conflicting/);
+  assert.throws(() => junitXmlToRecords(
+    '<testsuite name="s"><testcase name="a"><properties>invalid text</properties></testcase></testsuite>', 'r'),
+  /text inside properties/);
+});
+
+test('accepts testcase-level properties in Maestro-style JUnit XML', () => {
+  // Synthetic representative data, not captured from a real Maestro execution.
+  const xml = '<testsuite name="mobile checkout" tests="2" failures="1" errors="0" skipped="0">' +
+    '<testcase name="successful payment" classname="checkout" file="flows/checkout.yaml" time="1.25">' +
+    '<properties><property name="platform" value="android"/>' +
+    '<property name="device" value="emulator"/></properties></testcase>' +
+    '<testcase name="rejected payment" classname="checkout" file="flows/checkout.yaml">' +
+    '<properties><property name="platform" value="android"/></properties>' +
+    '<failure message="expected error"/></testcase></testsuite>';
+  assert.deepEqual(junitXmlToRecords(xml, 'maestro-ci-1'), [
+    { testId: 'mobile checkout :: checkout :: successful payment', runId: 'maestro-ci-1',
+      outcome: 'passed', durationMs: 1250 },
+    { testId: 'mobile checkout :: checkout :: rejected payment', runId: 'maestro-ci-1',
+      outcome: 'failed' }
+  ]);
+});
+
+test('rejects malformed testcase property structures instead of silently accepting them', () => {
+  assert.throws(() => junitXmlToRecords(
+    '<testsuite name="s"><testcase name="a"><properties><unknown/></properties></testcase></testsuite>', 'r'),
+  /Unsupported/);
+  assert.throws(() => junitXmlToRecords(
+    '<testsuite name="s"><testcase name="a"><properties>unsafe text</properties></testcase></testsuite>', 'r'),
+  /text inside properties/);
+  assert.throws(() => junitXmlToRecords(
+    '<testsuite name="s"><testcase name="a"><property name="x"/></testcase></testsuite>', 'r'),
   /Unsupported/);
 });
