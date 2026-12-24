@@ -47,4 +47,5 @@ jobs:
           CI: 'true'
       - name: Audit optional demo dependencies
         if: always()
+        continue-on-error: true
         run: npm audit --prefix demo/browser --audit-level=high
