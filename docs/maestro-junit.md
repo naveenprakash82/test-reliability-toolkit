@@ -1,6 +1,12 @@
 # Maestro JUnit XML interoperability (experimental)
 
-Maestro's CLI can export JUnit XML. The toolkit's restricted JUnit converter can analyze multiple executions if each produces a compatible XML report. **This repository does not yet include a Maestro-generated validation fixture or a validated Maestro integration.** The sample in unit tests is synthetic.
+Maestro's CLI can export JUnit XML. The toolkit's restricted JUnit converter can analyze multiple executions if each produces a compatible XML report. The sample in unit tests is synthetic.
+
+## Verified Android configuration
+
+In the [Android emulator validation](https://github.com/naveenprakash82/test-reliability-toolkit/actions/runs/50358998397), Maestro 2.14.0 ran the same Settings flow on an Android API 34 emulator twice: once successfully and once with a deliberately failing assertion. Batch analysis matched the same test ID across both reports, counted one pass and one failure, reported `mixed-outcomes`, and found no missing runs. The deliberate failure checks outcome handling; it does not show that the flow is flaky. iOS, physical devices, and other Android or Maestro versions were not tested.
+
+The [reviewed XML fixtures](../test/fixtures/maestro-android/README.md) and expected batch output are included for repeatable regression testing. From a fresh checkout, run `npm ci` then `npm run test:unit`.
 
 ## Try a report from your own project
 

@@ -1,0 +1,25 @@
+[
+  {
+    "testId": "Test Suite :: Android Settings validation :: Android Settings validation",
+    "passed": 1,
+    "failed": 1,
+    "skipped": 0,
+    "executed": 2,
+    "failureRate": 0.5,
+    "flakyPasses": 0,
+    "retryCount": 0,
+    "observedInstability": true,
+    "classification": "mixed-outcomes",
+    "averageDurationMs": 23256,
+    "durationSampleCount": 2,
+    "durationCoverage": 1,
+    "insufficientEvidence": true,
+    "totalRuns": 2,
+    "observedRuns": 2,
+    "missingRuns": [],
+    "runsSeen": [
+      "maestro-pass",
+      "maestro-fail"
+    ]
+  }
+]

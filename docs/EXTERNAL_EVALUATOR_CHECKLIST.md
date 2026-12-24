@@ -1,6 +1,19 @@
 # Independent evaluation checklist
 
-This experimental toolkit can be evaluated with synthetic data without access to employer systems or CI credentials. It summarizes supplied test executions and offers heuristic investigation rankings; it does not predict future failures with validated accuracy.
+This experimental toolkit can be evaluated with synthetic data and permission-cleared real Maestro Android report fixtures without access to employer systems or CI credentials. It summarizes supplied test executions and offers heuristic investigation rankings; it does not predict future failures with validated accuracy.
+
+## Five-minute first evaluation (no emulator or browser required)
+
+Build and install the local tarball as shown in the [README](../README.md#install-and-evaluate-the-cli-from-a-local-package-pre-release). From the fresh installation directory:
+
+```bash
+f=node_modules/test-reliability-toolkit/test/fixtures/maestro-android
+npm exec --offline -- test-reliability-toolkit analyze:batch junit maestro-pass "$f/pass.xml" maestro-fail "$f/fail.xml"
+```
+
+Expected: one stable test ID, one pass, one failure, `classification: "mixed-outcomes"`, `missingRuns: []`, and `insufficientEvidence: true`. Compare against [the expected JSON](../test/fixtures/maestro-android/expected-batch.json). These reports came from a controlled [Maestro 2.14.0 Android API 34 run](https://github.com/naveenprakash82/test-reliability-toolkit/actions/runs/50358998397), with one deliberately failing flow. That demonstrates report ingestion and outcome classification, not natural flakiness, prediction accuracy, iOS compatibility, or independent adoption.
+
+If you tried this exercise, share your result using the [evaluation feedback issue template](https://github.com/naveenprakash82/test-reliability-toolkit/issues/new?template=pilot-feedback.md). Indicate separately whether you ran the provided example, tried independent permission-cleared reports, or integrated the tool into an authorized project.
 
 ## Environment and clean setup
 
@@ -17,7 +30,7 @@ npm run check
 npm run test:unit
 ```
 
-For optional browser checks, run `npm test`. Report your OS, Node version, browser version, and any errors.
+For optional browser checks, run `npm ci --prefix demo/browser` then `npm run test:browser`. Report your OS, Node version, browser version, and any errors.
 
 ## Reproduce the documented examples
 
@@ -33,7 +46,7 @@ npm run analyze:manifest -- examples/junit-report-manifest.json
 npm run compare:priorities -- examples/sample-runs.json examples/sample-dependencies.json examples/sample-changed-components.json
 ```
 
-See [sample output](EXAMPLE_OUTPUT.md), [supported formats](GETTING_STARTED.md), and [baseline interpretation](BASELINE_COMPARISON.md). The included data is synthetic, so results are demonstrations, not measured benefits in real CI environments.
+See [sample output](EXAMPLE_OUTPUT.md), [supported formats](GETTING_STARTED.md), and [baseline interpretation](BASELINE_COMPARISON.md). The data in these examples is synthetic, so results are demonstrations, not measured benefits in real CI environments.
 
 ## What to assess
 

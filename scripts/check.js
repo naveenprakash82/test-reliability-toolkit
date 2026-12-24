@@ -3,15 +3,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
-const files = ['wdio.conf.js'];
+const files = [];
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) walk(full);
+    if (entry.isDirectory() && entry.name !== 'node_modules') walk(full);
     else if (entry.name.endsWith('.js')) files.push(path.relative(root, full));
   }
 }
-for (const dir of ['src', 'test', 'scripts']) {
+for (const dir of ['src', 'test', 'scripts', 'bin', 'demo/browser']) {
   if (fs.existsSync(path.join(root, dir))) walk(path.join(root, dir));
 }
 let failed = false;

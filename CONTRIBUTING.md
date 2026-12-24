@@ -16,7 +16,10 @@ Requirements: Node.js 22.19.0 or later, npm, and Chrome or Chromium for browser 
 npm ci
 npm run check
 npm run test:unit
-npm test
+npm run test:package
+# Optional browser demo
+npm ci --prefix demo/browser
+npm run test:browser
 ```
 
 Run the analyzer with `npm run analyze -- examples/sample-runs.json`. Try the dependency ranking example with `npm run prioritize -- examples/sample-runs.json examples/sample-dependencies.json examples/sample-changed-components.json`.
