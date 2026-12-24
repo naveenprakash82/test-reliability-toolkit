@@ -1,0 +1,113 @@
+{
+  "numFailedTestSuites": 1,
+  "numFailedTests": 1,
+  "numPassedTestSuites": 0,
+  "numPassedTests": 2,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 1,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 1,
+  "numTotalTests": 4,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1798138059917,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "recovers after one controlled failure",
+          "invocations": 2,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryReasons": [],
+          "startAt": 1798138060195,
+          "status": "passed",
+          "title": "recovers after one controlled failure"
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "message": "expect(received).toBeGreaterThan(expected)\n\nExpected: > 3\nReceived:   3",
+                "pass": false
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 3\nReceived:   3\n    at Object.toBeGreaterThan (retrySilent.test.js:8:31)\n    at Promise.finally.completed (node_modules/jest-circus/build/jestAdapterInit.js:1561:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (node_modules/jest-circus/build/jestAdapterInit.js:1501:10)\n    at _callCircusTest (node_modules/jest-circus/build/jestAdapterInit.js:1011:40)\n    at _runTest (node_modules/jest-circus/build/jestAdapterInit.js:951:3)\n    at rerunTest (node_modules/jest-circus/build/jestAdapterInit.js:833:7)\n    at handleRetry (node_modules/jest-circus/build/jestAdapterInit.js:848:5)\n    at node_modules/jest-circus/build/jestAdapterInit.js:854:7\n    at _runTestsForDescribeBlock (node_modules/jest-circus/build/jestAdapterInit.js:866:11)\n    at run (node_modules/jest-circus/build/jestAdapterInit.js:765:3)\n    at runAndTransformResultsToJestFormat (node_modules/jest-circus/build/jestAdapterInit.js:1993:21)\n    at jestAdapter (node_modules/jest-circus/build/runner.js:111:19)\n    at runTestInternal (node_modules/jest-runner/build/index.js:276:16)\n    at runTest (node_modules/jest-runner/build/index.js:344:7)"
+          ],
+          "fullName": "exhausts two retries",
+          "invocations": 3,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryReasons": [],
+          "startAt": 1798138060198,
+          "status": "failed",
+          "title": "exhausts two retries"
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "clean pass",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryReasons": [],
+          "startAt": 1798138060199,
+          "status": "passed",
+          "title": "clean pass"
+        },
+        {
+          "ancestorTitles": [],
+          "duration": null,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "skipped",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryReasons": [],
+          "startAt": 1798138060200,
+          "status": "pending",
+          "title": "skipped"
+        }
+      ],
+      "endTime": 1798138060213,
+      "message": "  \u25cf exhausts two retries\n\n    expect(received).toBeGreaterThan(expected)\n\n    Expected: > 3\n    Received:   3\n\n       6 | });\n       7 | test('exhausts two retries', () => {\n    >  8 |   expect(++exhaustedAttempts).toBeGreaterThan(3);\n         |                               ^\n       9 | });\n      10 | test('clean pass', () => { expect(true).toBe(true); });\n      11 | test.skip('skipped', () => {});\n\n      at Object.toBeGreaterThan (retrySilent.test.js:8:31)\n",
+      "name": "retrySilent.test.js",
+      "startTime": 1798138059954,
+      "status": "failed",
+      "summary": ""
+    }
+  ],
+  "wasInterrupted": false
+}

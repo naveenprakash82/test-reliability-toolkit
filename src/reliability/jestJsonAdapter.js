@@ -33,8 +33,7 @@ function jestJsonToRecords(report, runId) {
       if (!assertion || typeof assertion.fullName !== 'string' || !assertion.fullName.trim()) {
         throw new TypeError('Each assertion needs a nonempty fullName');
       }
-      // Retry metadata must not be silently converted into a clean pass.
-      // This adapter does not yet model Jest retry attempt outcomes.
+      // Jest circus reports total invocations even when retry reason logging is off.
       if (assertion.invocations !== undefined &&
           (!Number.isSafeInteger(assertion.invocations) || assertion.invocations < 0)) {
         throw new TypeError('Invalid Jest assertion invocations');
@@ -42,14 +41,19 @@ function jestJsonToRecords(report, runId) {
       if (assertion.retryReasons !== undefined && !Array.isArray(assertion.retryReasons)) {
         throw new TypeError('Invalid Jest assertion retryReasons');
       }
-      if ((assertion.invocations !== undefined && assertion.invocations > 1) ||
-          (assertion.retryReasons !== undefined && assertion.retryReasons.length > 0)) {
-        throw new Error('Jest assertion retry evidence is not supported: ' + assertion.fullName);
-      }
       const { status, duration } = assertion;
       const outcome = status === 'passed' || status === 'failed'
         ? status : skippedStatuses.has(status) ? 'skipped' : null;
       if (!outcome) throw new TypeError('Unsupported assertion status: ' + String(status));
+      const invocations = assertion.invocations;
+      const reasonCount = assertion.retryReasons?.length ?? 0;
+      const retries = invocations === undefined ? 0 : Math.max(0, invocations - 1);
+      if (reasonCount > retries) {
+        throw new Error('Inconsistent Jest retry evidence; retryReasons require sufficient invocations: ' + assertion.fullName);
+      }
+      if ((outcome !== 'skipped' && invocations === 0) || (outcome === 'skipped' && retries > 0)) {
+        throw new Error('Jest assertion invocations disagree with outcome: ' + assertion.fullName);
+      }
       if (duration != null && (!Number.isFinite(duration) || duration < 0)) {
         throw new TypeError('Assertion duration must be a nonnegative number');
       }
@@ -57,6 +61,11 @@ function jestJsonToRecords(report, runId) {
       if (seen.has(testId)) throw new Error('Duplicate test identifier in report: ' + testId);
       seen.add(testId);
       const record = { testId, runId, outcome };
+      if (retries > 0) {
+        record.attemptCount = invocations;
+        record.retryCount = retries;
+        if (outcome === 'passed') record.flaky = true;
+      }
       if (duration != null && outcome !== 'skipped') record.durationMs = duration;
       records.push(record);
     }

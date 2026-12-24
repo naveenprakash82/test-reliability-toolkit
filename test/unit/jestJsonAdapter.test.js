@@ -59,17 +59,25 @@ test('converted results are accepted by the existing reliability analyzer', () =
   assert.equal(failed.failureRate, 1);
 });
 
-test('rejects retry evidence rather than treating a retried Jest pass as clean', () => {
+test('models retries only when the invocation count supports them', () => {
   const base = { testResults: [{ name: 'spec', assertionResults: [
     { fullName: 'retried', status: 'passed', invocations: 2, retryReasons: ['initial failure'] }
   ] }] };
-  assert.throws(() => jestJsonToRecords(base, 'r'), /retry evidence/);
+  const [record] = jestJsonToRecords(base, 'r');
+  assert.deepEqual(record, { testId: 'spec :: retried', runId: 'r', outcome: 'passed',
+    attemptCount: 2, retryCount: 1, flaky: true });
+  const invocationsOnly = structuredClone(base);
+  delete invocationsOnly.testResults[0].assertionResults[0].retryReasons;
+  assert.deepEqual(jestJsonToRecords(invocationsOnly, 'r'), [record]);
   const reasonsOnly = structuredClone(base);
   delete reasonsOnly.testResults[0].assertionResults[0].invocations;
   assert.throws(() => jestJsonToRecords(reasonsOnly, 'r'), /retry evidence/);
-  const invocationsOnly = structuredClone(base);
-  delete invocationsOnly.testResults[0].assertionResults[0].retryReasons;
-  assert.throws(() => jestJsonToRecords(invocationsOnly, 'r'), /retry evidence/);
+  const contradictory = structuredClone(base);
+  contradictory.testResults[0].assertionResults[0].invocations = 1;
+  assert.throws(() => jestJsonToRecords(contradictory, 'r'), /retry evidence/);
+  const skipped = structuredClone(base);
+  skipped.testResults[0].assertionResults[0].status = 'pending';
+  assert.throws(() => jestJsonToRecords(skipped, 'r'), /disagree with outcome/);
 });
 
 test('accepts single Jest invocation and empty retry reasons', () => {
