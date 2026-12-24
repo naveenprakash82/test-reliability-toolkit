@@ -36,7 +36,9 @@
     "test/fixtures/maestro-android/",
     "LICENSE",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
   ],
   "license": "MIT",
   "repository": {

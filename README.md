@@ -106,10 +106,10 @@ The browser tests use a local generated sign-in page and do not require any exte
 | [playwrightJsonAdapter.js](src/reliability/playwrightJsonAdapter.js) | Convert selected Playwright JSON test results |
 | [jestJsonAdapter.js](src/reliability/jestJsonAdapter.js) | Convert selected Jest JSON assertion results |
 | [junitXmlAdapter.js](src/reliability/junitXmlAdapter.js) | Convert a restricted subset of JUnit XML testcases |
-| [Order contract validator](src/contracts/orderContract.js) | Validate a synthetic consumer response contract |
-| [Checkout browser tests](demo/browser/test/specs/store.e2e.js) | Cart totals, removal, and checkout |
-| [Unit tests](test/unit) | Verify supported behaviors and invalid inputs |
-| [WebdriverIO examples](demo/browser/test/specs/login.e2e.js) | Runnable browser tests |
+| [Order contract validator](https://github.com/naveenprakash82/test-reliability-toolkit/blob/main/src/contracts/orderContract.js) | Validate a synthetic consumer response contract |
+| [Checkout browser tests](https://github.com/naveenprakash82/test-reliability-toolkit/blob/main/demo/browser/test/specs/store.e2e.js) | Cart totals, removal, and checkout |
+| [Unit tests](https://github.com/naveenprakash82/test-reliability-toolkit/tree/main/test/unit) | Verify supported behaviors and invalid inputs |
+| [WebdriverIO examples](https://github.com/naveenprakash82/test-reliability-toolkit/blob/main/demo/browser/test/specs/login.e2e.js) | Runnable browser tests |
 
 ## Compare separate CI runs
 
@@ -139,7 +139,7 @@ Run `npm run compare:priorities -- examples/sample-runs.json examples/sample-dep
 
 The next interoperability priorities are broader reporter compatibility, easier ingestion of repeated CI runs, and validation against future outcomes on a held-out dataset. Automated dependency discovery and historical storage are research/development tasks, not existing capabilities.
 
-This project is maintained as the experimental Test Reliability Analysis Toolkit. The npm package is not yet published. See the local package installation walkthrough below.
+This project is maintained as the experimental Test Reliability Analysis Toolkit. The npm package is not yet published. See the local package installation walkthrough above.
 
 ## Usage walkthrough
 

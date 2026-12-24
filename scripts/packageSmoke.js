@@ -20,6 +20,17 @@ try {
   fs.writeFileSync(path.join(cwd, 'package.json'), '{"name":"local-smoke","private":true}\n');
   callNpm(['install', '--ignore-scripts', '--no-audit', '--no-fund', path.join(cwd, packed.filename)], cwd);
   const packageRoot = path.join(cwd, 'node_modules', 'test-reliability-toolkit');
+  // Relative Markdown links must still resolve when reading the installed package.
+  const markdownFiles = ['README.md', ...fs.readdirSync(path.join(packageRoot, 'docs'))
+    .filter(file => file.endsWith('.md')).map(file => path.join('docs', file))];
+  for (const file of markdownFiles) {
+    const document = fs.readFileSync(path.join(packageRoot, file), 'utf8');
+    for (const [, target] of document.matchAll(/\]\(([^)]+)\)/g)) {
+      if (/^(?:[a-z][a-z0-9+.-]*:|#)/i.test(target)) continue;
+      const local = path.resolve(packageRoot, path.dirname(file), target.split('#')[0]);
+      assert.ok(fs.existsSync(local), `Broken installed documentation link: ${file} -> ${target}`);
+    }
+  }
   const bin = path.join(packageRoot, 'bin', 'test-reliability-toolkit.js');
   const example = file => path.join(packageRoot, 'examples', file);
   const fixture = file => path.join(packageRoot, 'test', 'fixtures', 'maestro-android', file);
