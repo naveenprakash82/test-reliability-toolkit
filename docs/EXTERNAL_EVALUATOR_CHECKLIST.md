@@ -17,7 +17,7 @@ npm run check
 npm run test:unit
 ```
 
-For optional browser checks, run `npm test`. Report your OS, Node version, browser version, and any errors.
+For optional browser checks, run `npm ci --prefix demo/browser` then `npm run test:browser`. Report your OS, Node version, browser version, and any errors.
 
 ## Reproduce the documented examples
 

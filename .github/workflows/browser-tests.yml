@@ -1,4 +1,4 @@
-name: Browser tests
+name: Toolkit and browser demo tests
 
 on:
   push:
@@ -8,17 +8,15 @@ permissions:
   contents: read
 
 jobs:
-  browser-tests:
+  toolkit:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - name: Check out code
-        uses: actions/checkout@v4
-      - name: Install Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install dependencies
+      - name: Install core dependencies
         run: npm ci --no-audit --no-fund
       - name: Check JavaScript syntax
         run: npm run check
@@ -28,9 +26,25 @@ jobs:
         run: npm run analyze:manifest -- examples/junit-report-manifest.json
       - name: Verify synthetic JUnit batch comparison
         run: npm run analyze:batch -- junit ci-001 examples/sample-junit-report.xml ci-002 examples/sample-junit-report-run2.xml
+      - name: Verify local package installation
+        run: npm run test:package
+      - name: Audit core dependencies
+        run: npm audit --audit-level=high
+
+  browser-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install optional browser demo dependencies
+        run: npm ci --prefix demo/browser --no-audit --no-fund
       - name: Run browser tests
-        run: npm test
+        run: npm run test:browser
         env:
           CI: 'true'
-      - name: Audit dependency advisories
-        run: npm audit --audit-level=high
+      - name: Audit optional demo dependencies
+        if: always()
+        run: npm audit --prefix demo/browser --audit-level=high

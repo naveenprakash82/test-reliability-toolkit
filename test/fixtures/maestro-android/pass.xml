@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="maestro-smoke" tests="1" failures="0" time="19.929" timestamp="2026-12-18T18:20:42">
+    <testcase id="Android Settings validation" name="Android Settings validation" classname="Android Settings validation" file="flow/settings.yaml" time="19.907" timestamp="2026-12-18T18:20:42" status="SUCCESS">
+      <properties>
+        <property name="tags" value="release-validation"/>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

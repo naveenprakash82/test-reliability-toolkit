@@ -4,8 +4,8 @@
   "private": true,
   "description": "Experimental toolkit for analyzing repeated test results and prioritizing reliability investigations",
   "scripts": {
-    "test": "wdio run ./wdio.conf.js",
-    "test:smoke": "wdio run ./wdio.conf.js --mochaOpts.grep smoke",
+    "test": "npm run test:unit",
+    "test:smoke": "npm --prefix demo/browser run test:smoke",
     "test:unit": "node --test test/unit/*.test.js",
     "analyze": "node src/reliability/cli.js",
     "check": "node scripts/check.js",
@@ -15,18 +15,32 @@
     "prioritize": "node src/reliability/priorityCli.js",
     "analyze:batch": "node src/reliability/batchCli.js",
     "analyze:manifest": "node src/reliability/manifestCli.js",
-    "compare:priorities": "node src/reliability/comparePrioritiesCli.js"
+    "compare:priorities": "node src/reliability/comparePrioritiesCli.js",
+    "test:browser": "npm --prefix demo/browser test",
+    "test:package": "node scripts/packageSmoke.js"
   },
   "dependencies": {
     "saxes": "6.0.0"
   },
-  "devDependencies": {
-    "@wdio/cli": "^10.0.0",
-    "@wdio/local-runner": "^10.0.0",
-    "@wdio/mocha-framework": "^10.0.0",
-    "@wdio/spec-reporter": "^10.0.0"
-  },
   "engines": {
     "node": ">=22.19.0"
+  },
+  "bin": {
+    "test-reliability-toolkit": "bin/test-reliability-toolkit.js"
+  },
+  "files": [
+    "bin/",
+    "src/reliability/",
+    "docs/",
+    "examples/",
+    "test/fixtures/maestro-android/",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/naveenprakash82/test-reliability-toolkit.git"
   }
 }
