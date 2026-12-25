@@ -1,7 +1,8 @@
 #!/usr/bin/env node
+const { UsageError } = require('./inputErrors');
 const { analyzeManifest } = require('./manifestAnalysis');
 function main(args = process.argv.slice(2)) {
-  if (args.length !== 1) throw new Error('Usage: npm run analyze:manifest -- <manifest.json>');
+  if (args.length !== 1) throw new UsageError('Usage: analyze:manifest <manifest.json>', '<manifest.json>');
   console.log(JSON.stringify(analyzeManifest(args[0], message => console.error('Warning: '+message)), null, 2));
 }
 if (require.main === module) {

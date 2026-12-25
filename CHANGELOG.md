@@ -1,12 +1,12 @@
 # Changelog
 
-## Unreleased
+## Unreleased (candidate package version 1.1.0)
 
-- Added a restricted JUnit XML converter with explicit size, testcase, suite, namespace, and count validation, plus synthetic regression fixtures.
-- Added local manifest analysis for multiple Jest JSON, Playwright JSON, or restricted JUnit XML reports. It distinguishes missing tests from skipped tests and enforces relative-path containment, duplicate detection, and aggregate input limits.
-- Rejects incomplete Jest reports containing suite execution errors or report-level failures not represented by failed assertions.
-- Committed an npm dependency lockfile and changed CI installation to `npm ci` using Node.js 22.19.0 or later and WebdriverIO 10.
-- Added a synthetic JUnit manifest command check and a dependency advisory audit to GitHub Actions.
-- Expanded documentation of supported reporter subsets, local CI report collection, heuristic ranking limitations, and reproducible testing.
+- Added local JUnit XML conversion, batch and manifest analysis, separate missing-run coverage, and report size limits.
+- Verified controlled Maestro Android API 34 / 2.14.0 JUnit reports; verified native Jest 30.4.2 and Surefire 3.5.6 retry fixtures. Inconsistent Surefire 3.5.4 suite totals are rejected.
+- Added an installable local tarball CLI and package smoke check. The npm package remains private/unpublished; the optional browser demo has its own dependency lockfile.
+- Preserve exact test and run IDs; previous batch/JUnit trimming is removed. Ambiguous composite reporter identities fail rather than collapse.
+- Unified bounded UTF-8 report loading and typed input/usage errors; added lint checks.
+- Consolidated documentation, added research references and architectural decision records, and recorded a reproducible public RAFT aggregate baseline comparison.
 
-The manifest reads local reports only. It does not retrieve CI artifacts, validate execution provenance, or store a persistent history. JUnit XML support does not cover all reporter variants.
+The draft proposes moving the optional browser demo to pinned Playwright after WebdriverIO transitive advisories proved incompatible with safe overrides; the browser audit is blocking again. The current candidate has not been released; see [draft release notes](docs/releases/v1.1.0.md).

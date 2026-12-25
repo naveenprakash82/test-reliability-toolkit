@@ -1,0 +1,10 @@
+'use strict';
+const MIB = 1024 * 1024;
+module.exports = {
+  MIB,
+  MAX_RUNS: 100,
+  MAX_REPORT_BYTES: 20 * MIB,
+  MAX_JUNIT_BYTES: MIB,
+  MAX_TOTAL_REPORT_BYTES: 32 * MIB,
+  MAX_MANIFEST_BYTES: MIB
+};

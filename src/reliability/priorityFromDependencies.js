@@ -1,3 +1,4 @@
+const { validateId } = require('./identity');
 const { analyzeRuns } = require('./analyzeRuns');
 
 /**
@@ -19,12 +20,13 @@ function prioritizeTests(records, dependencies, options = {}) {
   const mapping = new Map();
 
   for (const entry of dependencies) {
-    if (!entry || typeof entry.testId !== 'string' || !entry.testId.trim() ||
+    if (!entry ||
       !Array.isArray(entry.components) || entry.components.some(
         name => typeof name !== 'string' || !name.trim()
       )) {
       throw new TypeError('Each dependency entry needs testId and string components');
     }
+    validateId(entry.testId, 'testId');
     if (mapping.has(entry.testId)) throw new Error('Duplicate dependency mapping: ' + entry.testId);
     mapping.set(entry.testId, new Set(entry.components));
   }

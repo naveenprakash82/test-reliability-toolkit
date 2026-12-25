@@ -14,5 +14,5 @@ document.querySelector('#remove-notebook').onclick=()=>{cart.notebook=Math.max(0
 document.querySelector('#clear-cart').onclick=()=>{cart.notebook=0;cart.pen=0;render()};
 document.querySelector('#checkout').onsubmit=e=>{e.preventDefault();document.querySelector('#order-result').textContent=total()>0?'Order placed for $'+(total()/100).toFixed(2):'Cart is empty'};
 </script></body></html>`;
-function storeUrl(){return 'data:text/html;charset=utf-8,'+encodeURIComponent(html)}
+function storeUrl(){return 'data:text/html;charset=utf-8,'+encodeURIComponent(html);}
 module.exports={storeUrl};

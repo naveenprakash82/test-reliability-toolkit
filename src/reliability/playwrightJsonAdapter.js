@@ -1,10 +1,11 @@
+const { validateId, composeTestId } = require('./identity');
 /**
  * Convert Playwright's built-in JSON reporter output to analyzeRuns records.
  * The final attempt determines the outcome. Retry attempts remain within
  * one execution, with explicit metadata for failed-then-passed tests.
  */
 function playwrightJsonToRecords(report, runId) {
-  if (typeof runId !== 'string' || !runId.trim()) throw new TypeError('runId must be a nonempty string');
+  validateId(runId, 'runId');
   if (!report || !Array.isArray(report.suites)) throw new TypeError('Expected a Playwright JSON report with suites');
   const records = [];
   const seen = new Set();
@@ -14,6 +15,8 @@ function playwrightJsonToRecords(report, runId) {
     if (!Array.isArray(suite.specs) || !Array.isArray(suite.suites)) {
       throw new TypeError('Each suite needs specs and suites arrays');
     }
+    if (suite.title !== undefined && typeof suite.title !== 'string') throw new TypeError('Invalid suite title');
+    if (suite.file !== undefined && typeof suite.file !== 'string') throw new TypeError('Invalid suite file');
     const nextTitles = suite.title ? [...titles, suite.title] : titles;
     for (const spec of suite.specs) {
       if (!spec || typeof spec.title !== 'string' || !spec.title.trim() || !Array.isArray(spec.tests)) {
@@ -23,7 +26,8 @@ function playwrightJsonToRecords(report, runId) {
         if (!test || typeof test.projectName !== 'string' || !Array.isArray(test.results)) {
           throw new TypeError('Each test needs projectName and results array');
         }
-        const id = [spec.file || suite.file || '', ...nextTitles, spec.title, test.projectName].join(' :: ');
+        if (spec.file !== undefined && typeof spec.file !== 'string') throw new TypeError('Invalid spec file');
+        const id = composeTestId([spec.file || suite.file || '', ...nextTitles, spec.title, test.projectName]);
         if (seen.has(id)) throw new Error('Duplicate test identifier in report: ' + id);
         seen.add(id);
         for (const attempt of test.results) {

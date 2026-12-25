@@ -27,3 +27,7 @@ Thumbs.db
 # Common generated files
 *.log
 npm-debug.log*
+
+# Playwright demo test artifacts
+test-results/
+playwright-report/

@@ -1,3 +1,4 @@
+const { validateId } = require('./identity');
 /**
  * Summarize repeated test outcomes without needing a test platform or external data.
  * A test is unstable when both passing and failing outcomes are observed.
@@ -17,10 +18,8 @@ function analyzeRuns(records) {
       throw new TypeError('Each test result must be an object');
     }
     const { testId, runId, outcome, durationMs, flaky, attemptCount, retryCount } = record;
-    if (typeof testId !== 'string' || !testId.trim()
-      || typeof runId !== 'string' || !runId.trim()) {
-      throw new TypeError('Each result requires a nonempty testId and runId');
-    }
+    validateId(testId, 'testId');
+    validateId(runId, 'runId');
     if (!['passed', 'failed', 'skipped'].includes(outcome)) {
       throw new TypeError('Unknown test outcome: ' + String(outcome));
     }

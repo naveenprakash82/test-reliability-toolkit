@@ -17,16 +17,16 @@ A test that sometimes passes and sometimes fails without a meaningful product ch
 Avoid:
 
 ```js
-await browser.pause(3000);
-await expect($('#message')).toHaveText('Signed in successfully');
+await page.waitForTimeout(3000);
+await expect(page.locator('#message')).toHaveText('Signed in successfully');
 ```
 
 Prefer:
 
 ```js
-const message = $('#message');
-await message.waitForDisplayed({ timeout: 5000 });
-await expect(message).toHaveText('Signed in successfully', { wait: 5000 });
+const message = page.locator('#message');
+await expect(message).toBeVisible({ timeout: 5000 });
+await expect(message).toHaveText('Signed in successfully', { timeout: 5000 });
 ```
 
 The first version assumes the page is ready after three seconds. The second waits for the state that matters.
