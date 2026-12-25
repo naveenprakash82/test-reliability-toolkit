@@ -1,21 +1,24 @@
 const { fixtureUrl } = require('../fixtures/loginFixture');
 
 class LoginPage {
-  get username() { return $('#username'); }
-  get password() { return $('#password'); }
-  get submitButton() { return $('button[type="submit"]'); }
-  get message() { return $('#message'); }
+  constructor(page) {
+    this.page = page;
+    this.username = page.locator('#username');
+    this.password = page.locator('#password');
+    this.submitButton = page.locator('button[type="submit"]');
+    this.message = page.locator('#message');
+  }
 
   async open() {
-    await browser.url(fixtureUrl());
-    await this.username.waitForDisplayed();
+    await this.page.goto(fixtureUrl());
+    await this.username.waitFor({ state: 'visible' });
   }
 
   async signIn(username, password) {
-    if (username) await this.username.setValue(username);
-    if (password) await this.password.setValue(password);
+    await this.username.fill(username);
+    await this.password.fill(password);
     await this.submitButton.click();
   }
 }
 
-module.exports = new LoginPage();
+module.exports = LoginPage;
