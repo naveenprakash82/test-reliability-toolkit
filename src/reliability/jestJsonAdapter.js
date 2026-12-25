@@ -1,11 +1,10 @@
+const { validateId, composeTestId } = require('./identity');
 /**
  * Convert Jest JSON assertion results into records accepted by analyzeRuns.
  * This deliberately supports a limited part of the Jest report format.
  */
 function jestJsonToRecords(report, runId) {
-  if (typeof runId !== 'string' || !runId.trim()) {
-    throw new TypeError('runId must be a nonempty string');
-  }
+  validateId(runId, 'runId');
   if (!report || typeof report !== 'object' || Array.isArray(report)
     || !Array.isArray(report.testResults)) {
     throw new TypeError('Expected a Jest JSON report with testResults');
@@ -57,7 +56,7 @@ function jestJsonToRecords(report, runId) {
       if (duration != null && (!Number.isFinite(duration) || duration < 0)) {
         throw new TypeError('Assertion duration must be a nonnegative number');
       }
-      const testId = suite.name + ' :: ' + assertion.fullName;
+      const testId = composeTestId([suite.name, assertion.fullName]);
       if (seen.has(testId)) throw new Error('Duplicate test identifier in report: ' + testId);
       seen.add(testId);
       const record = { testId, runId, outcome };

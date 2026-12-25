@@ -10,7 +10,7 @@ npm run --silent junit:convert -- ci-001 examples/sample-junit-report.xml > conv
 npm run analyze -- converted.json
 ```
 
-The converter trims surrounding whitespace from the supplied run ID and assigns it to each record. A test identifier combines the suite name, testcase class name (or suite name if omitted), and testcase name. The same identifier must be unique within one report.
+The converter preserves the supplied run ID exactly and assigns it to each record. A test identifier combines the suite name, testcase class name (or suite name if omitted), and testcase name. The same identifier must be unique within one report.
 
 ## Supported XML
 
