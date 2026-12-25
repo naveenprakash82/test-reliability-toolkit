@@ -43,7 +43,13 @@ function junitXmlToRecords(xml, runId) {
     const name = tag.name;
     const attrs = tag.attributes;
     const parent = stack[stack.length - 1];
-    if (name.includes(':') || Object.keys(attrs).some(key => key === 'xmlns' || key.includes(':'))) {
+    // Surefire's root declaration is metadata, not a request to resolve a schema.
+    const surefireSchema = !parent && name === 'testsuite' &&
+      attrs['xmlns:xsi'] === 'http://www.w3.org/2001/XMLSchema-instance' &&
+      attrs['xsi:noNamespaceSchemaLocation'] === 'https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd';
+    if (name.includes(':') || Object.keys(attrs).some(key =>
+      (key === 'xmlns' || key.includes(':')) &&
+      !(surefireSchema && (key === 'xmlns:xsi' || key === 'xsi:noNamespaceSchemaLocation')))) {
       throw new Error('JUnit XML namespaces are not supported');
     }
     if (!parent) {
@@ -68,12 +74,12 @@ function junitXmlToRecords(xml, runId) {
     }
     const entry = { name, attrs };
     if (name === 'testsuites') {
-      entry.counts = { tests: 0, failures: 0, errors: 0, skipped: 0 };
+      entry.counts = { tests: 0, failures: 0, errors: 0, skipped: 0, flakes: 0 };
     }
     if (name === 'testsuite') {
       required(attrs.name, 'testsuite name');
       if (++suiteCount > MAX_SUITES) throw new Error('Too many JUnit XML suites');
-      entry.counts = { tests: 0, failures: 0, errors: 0, skipped: 0 };
+      entry.counts = { tests: 0, failures: 0, errors: 0, skipped: 0, flakes: 0 };
     }
     if (name === 'testcase') {
       required(attrs.name, 'testcase name');
@@ -151,6 +157,7 @@ function junitXmlToRecords(xml, runId) {
       }
       records.push(record);
       suite.counts.tests++;
+      if (entry.flakyFailures) suite.counts.flakes++;
       if (entry.marker) {
         const key = entry.marker === 'failure' ? 'failures' : entry.marker === 'error' ? 'errors' : 'skipped';
         suite.counts[key]++;

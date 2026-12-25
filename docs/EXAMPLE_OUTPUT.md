@@ -1,6 +1,6 @@
 # Example results
 
-The repository includes invented examples. No examples originate from an employer, a customer, or a production system.
+The examples on this page use invented inputs. The repository also includes labeled reporter fixtures from controlled test runs.
 
 ## Run-history summary
 

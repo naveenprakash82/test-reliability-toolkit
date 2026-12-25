@@ -6,7 +6,7 @@ The JUnit XML converter reads a deliberately limited subset of local JUnit-style
 
 ```bash
 npm ci
-npm run junit:convert -- ci-001 examples/sample-junit-report.xml > converted.json
+npm run --silent junit:convert -- ci-001 examples/sample-junit-report.xml > converted.json
 npm run analyze -- converted.json
 ```
 
@@ -20,11 +20,13 @@ The converter trims surrounding whitespace from the supplied run ID and assigns 
 - Maven Surefire `<flakyFailure>` and `<flakyError>` children as earlier failed/errored attempts followed by a passing attempt. The converter emits one passed record with `flaky: true`, `attemptCount`, and `retryCount`. Multiple flaky markers are counted individually and cannot be mixed with terminal markers.
 - Maven Surefire `<failure>` or `<error>` followed by `<rerunFailure>` / `<rerunError>` as a test that remained failed after reruns. One failed record is emitted with `attemptCount` and `retryCount`; rerun markers without an initial failure/error are rejected to prevent false passes. Diagnostic `<stackTrace>`, `<system-out>`, and `<system-err>` may occur inside retry markers. These are attempts within a run, not independent CI runs.
 - Optional suite-level and testcase-level `<properties>`, `<system-out>`, and `<system-err>` nodes. These are ignored.
-- Declared `tests`, `failures`, `errors`, and `skipped` totals on suites and the aggregate root, when present. Totals must match parsed testcase outcomes.
+- Declared `tests`, `failures`, `errors`, `skipped`, and Surefire `flakes` totals on suites and the aggregate root, when present. Totals must match parsed testcase outcomes.
 
 ## Input restrictions
 
-The converter rejects DTD declarations, XML processing instructions, namespaces, unsupported nesting, non-whitespace text or CDATA in structural elements, duplicate test IDs, conflicting outcome markers, invalid times (including on skipped testcases), and inconsistent declared counts. It limits XML input to 1 MiB, 100 suites, and 5,000 testcases. It does not resolve external entities or fetch network resources.
+The converter rejects DTD declarations, XML processing instructions, unsupported namespaces, unsupported nesting, non-whitespace text or CDATA in structural elements, duplicate test IDs, conflicting outcome markers, invalid times (including on skipped testcases), and inconsistent declared counts. It limits XML input to 1 MiB, 100 suites, and 5,000 testcases. It does not resolve external entities or fetch network resources. The exact Maven Surefire XSI declaration and no-namespace schema location on the root suite are allowed as inert metadata.
+
+Actual Surefire 3.5.6/JUnit Jupiter 5.11.4 reports from controlled recovery, exhausted retries, clean pass and skip are supported. The 3.5.4 reporter emitted inconsistent totals for the same four-case scenario and is rejected; no counts are rewritten. See [fixture provenance](https://github.com/naveenprakash82/test-reliability-toolkit/tree/main/test/fixtures/surefire-retries). Reported time does not necessarily include all retry attempts.
 
 Testcase `file`, `id`, `timestamp`, and `properties` are not used to determine outcome or identity. A `status` attribute indicating `failed`, `failure`, `error`, or `skipped` must agree with direct outcome markers; contradictory reports are rejected to avoid false passing results. Other status values are not used to determine outcome. Verify actual reporter output before treating its results as a CI gate.
 

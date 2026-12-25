@@ -1,6 +1,6 @@
 # Contributing
 
-This project is a small test reliability utility with independent examples for WebdriverIO, Jest, and Playwright. Focused fixes, reproducible failures, and practical interoperability improvements are welcome.
+This project analyzes test reports. Focused fixes, reproducible failures, and practical interoperability improvements are welcome.
 
 ## Before starting
 
@@ -22,11 +22,13 @@ npm ci --prefix demo/browser
 npm run test:browser
 ```
 
+The unrelated browser and contract examples are documented under [demo/](https://github.com/naveenprakash82/test-reliability-toolkit/tree/main/demo).
+
 Run the analyzer with `npm run analyze -- examples/sample-runs.json`. Try the dependency ranking example with `npm run prioritize -- examples/sample-runs.json examples/sample-dependencies.json examples/sample-changed-components.json`.
 
 ## Pull requests
 
-Describe the specific problem, solution, example input and output, limitations, and tests executed. Include a regression test when fixing a bug. Explain whether the behavior is intentionally compatible with a public test-result format.
+Keep the PR description short: what changed, why, and how it was tested. Include an example or limitation when it affects behavior. Include a regression test when fixing a bug. Explain whether the behavior is intentionally compatible with a public test-result format.
 
 Keep issue titles, commit messages, and pull request descriptions factual. Support performance, accuracy, and compatibility claims with reproducible tests and clearly described environments.
 
