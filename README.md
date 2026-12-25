@@ -2,11 +2,11 @@
 
 Turn CI test reports into a history of passes, failures, skips and retries. Use that history to decide which tests to investigate, especially after a component changes.
 
-## Why I started this
+## Research behind this toolkit
 
-A test fails, passes on retry, and the CI job turns green. What happened on the first attempt? Is this a one-off, or are other tests that exercise the same component showing similar behavior?
+A green CI run can hide a failed attempt, and multiple unstable tests may share a dependency. Naveen Prakash's [IEEE research on predictive flakiness mitigation](https://ieeexplore.ieee.org/abstract/document/11735484/) addresses runtime evidence and dependency mapping. The current toolkit implements a narrower descriptive analysis and explicit dependency-based ranking, not the predictive model described in the research.
 
-That is the kind of problem I want this toolkit to help answer. It builds on the questions I have explored in my research on runtime test analytics and dependency mapping, and in [my article on self-healing tests](https://www.stickyminds.com/article/when-self-healing-test-turns-green-wrong-reason). I want to keep the evidence visible and make it easy for engineers to inspect the result themselves.
+See [research references and scope](docs/RESEARCH.md) for the connection to the IEEE work, published technical articles and the future direction of LLM-assisted diagnosis.
 
 ## Try it in five minutes
 
@@ -55,16 +55,17 @@ For CLI commands and installation from a local npm tarball, see the [getting sta
 
 Report adapters convert runner-specific inputs into a common test/run record. The analyzer works on those records rather than on a particular framework. A separate ranking step uses explicitly supplied component mappings.
 
-Read the [architecture notes](docs/ARCHITECTURE.md) for the identity, validation, retry and scoring decisions. The current ranking is a heuristic; it is not a trained prediction model.
+Read the [architecture notes](docs/ARCHITECTURE.md) for the identity, validation, retry and scoring decisions. The current ranking is a heuristic; it is not a trained prediction model. See the [public dataset evaluation](https://github.com/naveenprakash82/test-reliability-toolkit/tree/main/evaluation) and [scope and data safety](docs/LIMITATIONS.md).
 
 ## Try it on your own reports
 
-Follow the [evaluation checklist](docs/EXTERNAL_EVALUATOR_CHECKLIST.md). I'd like to know where the importer fails, whether its output is useful and what would make it easier to use in an existing CI pipeline. Please share a minimal non-confidential reproduction using the [feedback issue template](https://github.com/naveenprakash82/test-reliability-toolkit/issues/new?template=pilot-feedback.md).
+Follow the [evaluation checklist](docs/EXTERNAL_EVALUATOR_CHECKLIST.md). Feedback on importer failures, output usefulness and integration friction is welcome. Please share a minimal non-confidential reproduction using the [feedback issue template](https://github.com/naveenprakash82/test-reliability-toolkit/issues/new?template=pilot-feedback.md).
 
 ## Development
 
 ```sh
 npm run check
+npm run lint
 npm test
 npm run test:package
 ```

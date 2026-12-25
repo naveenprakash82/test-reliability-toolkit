@@ -43,4 +43,4 @@ The CLI writes JSON to stdout and warnings or errors to stderr. Assign a separat
 
 Read [example results](EXAMPLE_OUTPUT.md), the [report format guides](junit-xml-adapter.md), or the [architecture notes](ARCHITECTURE.md) as needed.
 
-For a first evaluation or troubleshooting report, use the [evaluation checklist](EXTERNAL_EVALUATOR_CHECKLIST.md).
+For a first evaluation or troubleshooting report, use the [evaluation checklist](EXTERNAL_EVALUATOR_CHECKLIST.md) and [data safety guidance](LIMITATIONS.md).

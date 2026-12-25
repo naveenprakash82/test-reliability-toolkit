@@ -10,15 +10,17 @@ This project analyzes test reports. Focused fixes, reproducible failures, and pr
 
 ## Development
 
-Requirements: Node.js 22.19.0 or later, npm, and Chrome or Chromium for browser tests.
+Requirements: Node.js 22.19.0 or later, npm, and the pinned Playwright Chromium browser for optional browser tests.
 
 ```bash
 npm ci
 npm run check
+npm run lint
 npm run test:unit
 npm run test:package
 # Optional browser demo
 npm ci --prefix demo/browser
+npm exec --prefix demo/browser -- playwright install chromium --only-shell
 npm run test:browser
 ```
 

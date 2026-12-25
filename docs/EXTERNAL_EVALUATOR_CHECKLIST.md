@@ -10,6 +10,4 @@
 
 Open an [independent evaluation issue](https://github.com/naveenprakash82/test-reliability-toolkit/issues/new?template=pilot-feedback.md). Include the OS, Node and reporter versions, command, expected and actual result, and a small invented reproduction. Distinguish between running the supplied demo, trying your own reports and integrating into a project.
 
-Do not publish internal reports, credentials, customer details or other data you are not permitted to share. See the [contributor guide](../CONTRIBUTING.md) and [security policy](../SECURITY.md).
-
-The Maestro example uses actual reports from deliberate pass/fail validation, not evidence of naturally flaky tests. The results and priority scores are descriptive investigation aids; the scope is described in [architecture](ARCHITECTURE.md).
+Follow the [scope and data safety guidance](LIMITATIONS.md) before sharing results.
