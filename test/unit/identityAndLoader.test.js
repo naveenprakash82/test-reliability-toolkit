@@ -9,6 +9,7 @@ const { jestJsonToRecords } = require('../../src/reliability/jestJsonAdapter');
 const { junitXmlToRecords } = require('../../src/reliability/junitXmlAdapter');
 const { playwrightJsonToRecords } = require('../../src/reliability/playwrightJsonAdapter');
 const { analyzeRuns } = require('../../src/reliability/analyzeRuns');
+const { prioritizeTests } = require('../../src/reliability/priorityFromDependencies');
 const { analyzeManifest } = require('../../src/reliability/manifestAnalysis');
 const { buildSummary } = require('../../src/reliability/batchCli');
 const { InputError } = require('../../src/reliability/inputErrors');
@@ -163,4 +164,39 @@ test('reserved separator failures identify exact reporter components and source 
     assert.equal(result.status, 0, result.stderr);
     assert.ok(JSON.parse(result.stdout)[0].testId.includes('before::after'));
   }
+});
+
+test('reporter IDs still match existing exact dependency-map keys', () => {
+  const name = 'a::b é';
+  const cases = [
+    [jestJsonToRecords, { testResults: [{ name: 'C:\\tests\\spec', assertionResults: [{ fullName: name, status: 'passed' }] }] },
+      'C:\\tests\\spec :: a::b é'],
+    [playwrightJsonToRecords, { suites: [{ title: 'suite', file: 'spec.ts', suites: [], specs: [{ title: name,
+      tests: [{ projectName: 'chromium', results: [{ status: 'passed' }] }] }] }] },
+      'spec.ts :: suite :: a::b é :: chromium'],
+    [junitXmlToRecords, '<testsuite name="suite"><testcase classname="class" name="' + name + '"/></testsuite>',
+      'suite :: class :: a::b é']
+  ];
+  for (const [convert, report, legacyId] of cases) {
+    const records = convert(report, ' run ');
+    assert.equal(records[0].testId, legacyId);
+    assert.equal(records[0].runId, ' run ');
+    const otherIds = [legacyId + ' ', legacyId.toUpperCase(), legacyId.normalize('NFD')];
+    const all = [...records, ...otherIds.map(testId => ({ testId, runId: ' run ', outcome: 'failed' }))];
+    const mapping = [{ testId: legacyId, components: ['auth'] },
+      ...otherIds.map(testId => ({ testId, components: ['other'] }))];
+    const ranking = prioritizeTests(all, mapping, { changedComponents: ['auth'] });
+    assert.equal(ranking.length, 4);
+    assert.deepEqual(ranking.find(item => item.testId === legacyId).impactedComponents, ['auth']);
+    for (const testId of otherIds) {
+      assert.deepEqual(ranking.find(item => item.testId === testId).impactedComponents, []);
+    }
+  }
+  // Raw IDs that happen to contain the reporter separator remain valid IDs.
+  const raw = 'existing :: manual :: mapping';
+  const [result] = prioritizeTests([{ testId: raw, runId: 'r', outcome: 'failed' }],
+    [{ testId: raw, components: ['auth'] }], { changedComponents: ['auth'] });
+  assert.equal(result.testId, raw);
+  assert.equal(result.executed, 1);
+  assert.deepEqual(result.impactedComponents, ['auth']);
 });

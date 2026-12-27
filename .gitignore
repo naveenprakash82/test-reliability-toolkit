@@ -25,6 +25,7 @@ Thumbs.db
 .vscode/
 
 # Common generated files
+*.tgz
 *.log
 npm-debug.log*
 

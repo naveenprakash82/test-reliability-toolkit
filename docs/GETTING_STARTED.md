@@ -4,25 +4,25 @@ Requires Node.js 22.19 or later and npm. Start with the real Maestro example in 
 
 ## Install the CLI from a local tarball
 
-From a fresh checkout:
+From a fresh checkout in a directory named `test-reliability-toolkit` (record the candidate commit with `git rev-parse HEAD`):
 
 ```sh
-npm pack --pack-destination /tmp
-mkdir -p /tmp/reliability-evaluation
-cd /tmp/reliability-evaluation
+npm pack --ignore-scripts
+node -e "console.log(require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync('test-reliability-toolkit-1.1.0.tgz')).digest('hex'))"
+mkdir ../reliability-evaluation
+cd ../reliability-evaluation
 npm init -y
-npm install /tmp/test-reliability-toolkit-1.1.0.tgz
+npm install --ignore-scripts ../test-reliability-toolkit/test-reliability-toolkit-1.1.0.tgz
 npm exec --offline -- test-reliability-toolkit --help
 ```
 
 Run the same Maestro example from that fresh consumer directory:
 
 ```sh
-f=node_modules/test-reliability-toolkit/test/fixtures/maestro-android
-npm exec --offline -- test-reliability-toolkit analyze:batch junit maestro-pass "$f/pass.xml" maestro-fail "$f/fail.xml"
+npm exec --offline -- test-reliability-toolkit analyze:batch junit maestro-pass node_modules/test-reliability-toolkit/test/fixtures/maestro-android/pass.xml maestro-fail node_modules/test-reliability-toolkit/test/fixtures/maestro-android/fail.xml
 ```
 
-The runtime contains only its report parser dependencies. No npm publication is needed to test this tarball.
+Record the candidate commit and tarball SHA-256 with evaluation results. Repacking the same unchanged checkout is checked by `npm run test:package`. Byte-for-byte reproduction across different checkout line endings or npm versions is not guaranteed. The runtime contains only its report parser dependencies; the first install needs registry access or a populated cache for those dependencies. The installed CLI runs locally without network access. No npm publication is needed.
 
 ## Commands
 
