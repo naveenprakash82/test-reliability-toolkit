@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 'use strict';
 
+const { UsageError } = require('../src/reliability/inputErrors');
+
 const commands = new Map([
   ['analyze', require('../src/reliability/cli').run],
   ['analyze:batch', require('../src/reliability/batchCli').run],
@@ -27,8 +29,8 @@ if (command === '--help' || command === '-h') {
   try {
     commands.get(command)(args);
   } catch (error) {
-    const message = error.message.startsWith('Usage: npm run ')
-      ? error.message.replace('Usage: npm run ', 'Usage: test-reliability-toolkit ').replace(' -- ', ' ')
+    const message = error instanceof UsageError
+      ? 'Usage: test-reliability-toolkit ' + command + ' ' + error.arguments
       : error.message;
     process.stderr.write(message + '\n');
     process.exitCode = 1;

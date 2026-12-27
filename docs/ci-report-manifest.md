@@ -50,3 +50,5 @@ npm run analyze:manifest -- examples/junit-report-manifest.json
 ```
 
 The example uses two synthetic JUnit XML reports. Each report is parsed separately and test identifiers are matched across run IDs. A matching test that is absent in a report is recorded as missing, not skipped. The command does not infer that the reports came from independent CI executions.
+
+Run IDs are preserved verbatim; the manifest and batch loader share the same file size, duplicate, and UTF-8 validation.

@@ -9,8 +9,11 @@ test('missing runs are reported without being counted as skipped', () => {
  assert.equal(result.totalRuns,3);
  assert.equal(result.skipped,0);
 });
-test('run identifiers are normalized before duplicate detection', () => {
- assert.throws(()=>analyzeReportBatch('jest',[{runId:'ci-1',report:jestReport('passed')},{runId:' ci-1 ',report:jestReport('failed')}]),/Duplicate runId/);
+test('run identifiers are preserved verbatim and exact duplicates are rejected', () => {
+ const result=analyzeReportBatch('jest',[{runId:'ci-1',report:jestReport('passed')},{runId:' ci-1 ',report:jestReport('failed')}])[0];
+ assert.deepEqual(result.runsSeen,['ci-1',' ci-1 ']);
+ assert.equal(result.executed,2);
+ assert.throws(()=>analyzeReportBatch('jest',[{runId:'ci-1',report:jestReport('passed')},{runId:'ci-1',report:jestReport('failed')}]),/Duplicate runId/);
 });
 test('invalid run objects and whitespace-only IDs are rejected', () => {
  for(const run of [null,[],{runId:'  ',report:jestReport('passed')}]) assert.throws(()=>analyzeReportBatch('jest',[run]),/runId/);

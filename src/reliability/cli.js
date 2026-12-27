@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-const fs = require('node:fs');
+const { readJsonFile } = require('./reportLoader');
+const { UsageError } = require('./inputErrors');
 const { analyzeRuns } = require('./analyzeRuns');
 
 function run(args = process.argv.slice(2)) {
   if (args.length !== 1) {
-    throw new Error('Usage: npm run analyze -- path/to/results.json');
+    throw new UsageError('Usage: analyze <results.json>', '<results.json>');
   }
-  const records = JSON.parse(fs.readFileSync(args[0], 'utf8'));
+  const records = readJsonFile(args[0]);
   const summary = analyzeRuns(records);
   console.log(JSON.stringify(summary, null, 2));
 }

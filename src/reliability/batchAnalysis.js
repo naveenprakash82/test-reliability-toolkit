@@ -1,3 +1,4 @@
+const { validateId, withReportIdentityContext } = require('./identity');
 const { analyzeRuns } = require('./analyzeRuns');
 const { jestJsonToRecords } = require('./jestJsonAdapter');
 const { playwrightJsonToRecords } = require('./playwrightJsonAdapter');
@@ -11,14 +12,15 @@ function analyzeReportBatch(format, runs) {
   const records = [];
   const runsByTest = new Map();
   for (const run of runs) {
-    if (!run || typeof run !== 'object' || Array.isArray(run) ||
-      typeof run.runId !== 'string' || !run.runId.trim()) {
+    if (!run || typeof run !== 'object' || Array.isArray(run)) {
       throw new TypeError('Each run needs a nonempty runId and report');
     }
-    const runId = run.runId.trim();
+    const runId = validateId(run.runId, 'runId');
     if (seen.has(runId)) throw new Error('Duplicate runId: ' + runId);
     seen.add(runId);
-    for (const record of adapters[format](run.report, runId)) {
+    const converted = withReportIdentityContext({ format, runId, file: run.file },
+      () => adapters[format](run.report, runId));
+    for (const record of converted) {
       records.push(record);
       if (!runsByTest.has(record.testId)) runsByTest.set(record.testId, new Set());
       runsByTest.get(record.testId).add(runId);

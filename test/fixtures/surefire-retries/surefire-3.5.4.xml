@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="validation.RetryTests" time="0.003" tests="1" errors="0" skipped="0" failures="1">
+  <properties>
+    <property name="java.specification.version" value="[redacted]"/>
+    <property name="sun.jnu.encoding" value="[redacted]"/>
+    <property name="java.class.path" value="[redacted]"/>
+    <property name="java.vm.vendor" value="[redacted]"/>
+    <property name="sun.arch.data.model" value="[redacted]"/>
+    <property name="java.vendor.url" value="[redacted]"/>
+    <property name="os.name" value="[redacted]"/>
+    <property name="java.vm.specification.version" value="[redacted]"/>
+    <property name="sun.java.launcher" value="[redacted]"/>
+    <property name="sun.boot.library.path" value="[redacted]"/>
+    <property name="sun.java.command" value="[redacted]"/>
+    <property name="jdk.debug" value="[redacted]"/>
+    <property name="surefire.test.class.path" value="[redacted]"/>
+    <property name="sun.cpu.endian" value="[redacted]"/>
+    <property name="user.home" value="[redacted]"/>
+    <property name="user.language" value="[redacted]"/>
+    <property name="java.specification.vendor" value="[redacted]"/>
+    <property name="java.version.date" value="[redacted]"/>
+    <property name="java.home" value="[redacted]"/>
+    <property name="file.separator" value="[redacted]"/>
+    <property name="basedir" value="[redacted]"/>
+    <property name="java.vm.compressedOopsMode" value="[redacted]"/>
+    <property name="line.separator" value="[redacted]"/>
+    <property name="java.specification.name" value="[redacted]"/>
+    <property name="java.vm.specification.vendor" value="[redacted]"/>
+    <property name="surefire.real.class.path" value="[redacted]"/>
+    <property name="sun.management.compiler" value="[redacted]"/>
+    <property name="java.runtime.version" value="[redacted]"/>
+    <property name="user.name" value="[redacted]"/>
+    <property name="stdout.encoding" value="[redacted]"/>
+    <property name="path.separator" value="[redacted]"/>
+    <property name="os.version" value="[redacted]"/>
+    <property name="java.runtime.name" value="[redacted]"/>
+    <property name="file.encoding" value="[redacted]"/>
+    <property name="java.vm.name" value="[redacted]"/>
+    <property name="java.vendor.version" value="[redacted]"/>
+    <property name="localRepository" value="[redacted]"/>
+    <property name="java.vendor.url.bug" value="[redacted]"/>
+    <property name="java.io.tmpdir" value="[redacted]"/>
+    <property name="java.version" value="[redacted]"/>
+    <property name="user.dir" value="[redacted]"/>
+    <property name="os.arch" value="[redacted]"/>
+    <property name="java.vm.specification.name" value="[redacted]"/>
+    <property name="native.encoding" value="[redacted]"/>
+    <property name="java.library.path" value="[redacted]"/>
+    <property name="java.vm.info" value="[redacted]"/>
+    <property name="stderr.encoding" value="[redacted]"/>
+    <property name="java.vendor" value="[redacted]"/>
+    <property name="java.vm.version" value="[redacted]"/>
+    <property name="sun.io.unicode.encoding" value="[redacted]"/>
+    <property name="maven.repo.local" value="[redacted]"/>
+    <property name="java.class.version" value="[redacted]"/>
+  </properties>
+  <testcase name="exhaustedFailure" classname="validation.RetryTests" time="0.026">
+    <failure message="deliberate exhausted retries ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: deliberate exhausted retries ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at validation.RetryTests.exhaustedFailure(RetryTests.java:14)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+    <rerunFailure message="deliberate exhausted retries ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: deliberate exhausted retries ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at validation.RetryTests.exhaustedFailure(RetryTests.java:14)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></stackTrace>
+    </rerunFailure>
+    <rerunFailure message="deliberate exhausted retries ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: deliberate exhausted retries ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at validation.RetryTests.exhaustedFailure(RetryTests.java:14)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></stackTrace>
+    </rerunFailure>
+  </testcase>
+  <testcase name="cleanPass" classname="validation.RetryTests" time="0.001"/>
+  <testcase name="recoveredPass" classname="validation.RetryTests" time="0.0">
+    <flakyFailure message="deliberate initial failure ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError">
+      <stackTrace><![CDATA[org.opentest4j.AssertionFailedError: deliberate initial failure ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at validation.RetryTests.recoveredPass(RetryTests.java:11)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></stackTrace>
+    </flakyFailure>
+  </testcase>
+  <testcase name="skipped" classname="validation.RetryTests" time="0.0">
+    <skipped message="deliberately skipped"/>
+  </testcase>
+</testsuite>

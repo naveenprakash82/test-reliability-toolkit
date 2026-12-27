@@ -1,14 +1,8 @@
-// Wait for the user facing result instead of relying on a fixed sleep.
+const { expect } = require('@playwright/test');
+
+// Wait for the user-facing result instead of sleeping for a fixed interval.
 async function waitForResult(element, expectedText) {
-  await element.waitForDisplayed({ timeout: 5000 });
-  await browser.waitUntil(
-    async () => (await element.getText()) === expectedText,
-    {
-      timeout: 5000,
-      interval: 100,
-      timeoutMsg: 'The expected result was not displayed: ' + expectedText
-    }
-  );
+  await expect(element).toHaveText(expectedText);
 }
 
 module.exports = { waitForResult };

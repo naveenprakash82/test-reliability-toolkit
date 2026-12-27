@@ -11,9 +11,10 @@ function walk(dir) {
     else if (entry.name.endsWith('.js')) files.push(path.relative(root, full));
   }
 }
-for (const dir of ['src', 'test', 'scripts', 'bin', 'demo/browser']) {
+for (const dir of ['src', 'test', 'scripts', 'bin', 'demo/browser', 'evaluation']) {
   if (fs.existsSync(path.join(root, dir))) walk(path.join(root, dir));
 }
+files.push('eslint.config.js');
 let failed = false;
 for (const file of files.sort()) {
   const result = spawnSync(process.execPath, ['--check', file], { cwd: root, encoding: 'utf8' });

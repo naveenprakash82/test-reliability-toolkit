@@ -20,6 +20,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Check JavaScript syntax
         run: npm run check
+      - name: Lint JavaScript
+        run: npm run lint
       - name: Verify reliability analysis
         run: npm run test:unit
       - name: Verify synthetic JUnit manifest example
@@ -41,11 +43,12 @@ jobs:
           node-version: '22'
       - name: Install optional browser demo dependencies
         run: npm ci --prefix demo/browser --no-audit --no-fund
+      - name: Install pinned Chromium browser
+        run: npm exec --prefix demo/browser -- playwright install --with-deps chromium --only-shell
       - name: Run browser tests
         run: npm run test:browser
         env:
           CI: 'true'
       - name: Audit optional demo dependencies
         if: always()
-        continue-on-error: true
         run: npm audit --prefix demo/browser --audit-level=high

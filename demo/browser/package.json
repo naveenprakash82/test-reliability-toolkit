@@ -3,14 +3,11 @@
   "version": "1.1.0",
   "private": true,
   "scripts": {
-    "test": "wdio run ./wdio.conf.js",
-    "test:smoke": "wdio run ./wdio.conf.js --mochaOpts.grep smoke"
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep smoke"
   },
   "devDependencies": {
-    "@wdio/cli": "^10.0.0",
-    "@wdio/local-runner": "^10.0.0",
-    "@wdio/mocha-framework": "^10.0.0",
-    "@wdio/spec-reporter": "^10.0.0"
+    "@playwright/test": "1.66.1"
   },
   "engines": {
     "node": ">=22.19.0"

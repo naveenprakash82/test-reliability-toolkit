@@ -1,12 +1,13 @@
 'use strict';
+const { validateId, composeTestId } = require('./identity');
 const { SaxesParser } = require('saxes');
-const MAX_BYTES = 1024 * 1024;
+const { MAX_JUNIT_BYTES: MAX_BYTES } = require('./limits');
 const MAX_TESTS = 5000;
 const MAX_SUITES = 100;
 
 function required(value, field) {
   if (typeof value !== 'string' || !value.trim()) throw new TypeError('JUnit XML requires ' + field);
-  return value.trim();
+  return validateId(value, field);
 }
 function countAttribute(value, field) {
   if (value === undefined) return null;
@@ -16,7 +17,7 @@ function countAttribute(value, field) {
   return Number(value);
 }
 function junitXmlToRecords(xml, runId) {
-  const normalizedRunId = required(runId, 'runId');
+  const validatedRunId = validateId(runId, 'runId');
   if (typeof xml !== 'string') throw new TypeError('Expected JUnit XML text');
   if (Buffer.byteLength(xml, 'utf8') > MAX_BYTES) throw new Error('JUnit XML exceeds 1 MiB limit');
   if (!xml.trim()) throw new TypeError('Expected nonempty JUnit XML text');
@@ -43,7 +44,13 @@ function junitXmlToRecords(xml, runId) {
     const name = tag.name;
     const attrs = tag.attributes;
     const parent = stack[stack.length - 1];
-    if (name.includes(':') || Object.keys(attrs).some(key => key === 'xmlns' || key.includes(':'))) {
+    // Surefire's root declaration is metadata, not a request to resolve a schema.
+    const surefireSchema = !parent && name === 'testsuite' &&
+      attrs['xmlns:xsi'] === 'http://www.w3.org/2001/XMLSchema-instance' &&
+      attrs['xsi:noNamespaceSchemaLocation'] === 'https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd';
+    if (name.includes(':') || Object.keys(attrs).some(key =>
+      (key === 'xmlns' || key.includes(':')) &&
+      !(surefireSchema && (key === 'xmlns:xsi' || key === 'xsi:noNamespaceSchemaLocation')))) {
       throw new Error('JUnit XML namespaces are not supported');
     }
     if (!parent) {
@@ -68,12 +75,12 @@ function junitXmlToRecords(xml, runId) {
     }
     const entry = { name, attrs };
     if (name === 'testsuites') {
-      entry.counts = { tests: 0, failures: 0, errors: 0, skipped: 0 };
+      entry.counts = { tests: 0, failures: 0, errors: 0, skipped: 0, flakes: 0 };
     }
     if (name === 'testsuite') {
       required(attrs.name, 'testsuite name');
       if (++suiteCount > MAX_SUITES) throw new Error('Too many JUnit XML suites');
-      entry.counts = { tests: 0, failures: 0, errors: 0, skipped: 0 };
+      entry.counts = { tests: 0, failures: 0, errors: 0, skipped: 0, flakes: 0 };
     }
     if (name === 'testcase') {
       required(attrs.name, 'testcase name');
@@ -124,15 +131,13 @@ function junitXmlToRecords(xml, runId) {
         }
       }
       const suite = entry.suite;
-      const id = suite.attrs.name.trim() + ' :: ' +
-        (entry.attrs.classname ? entry.attrs.classname.trim() : suite.attrs.name.trim()) +
-        ' :: ' + entry.attrs.name.trim();
+      const id = composeTestId([suite.attrs.name, entry.attrs.classname ?? suite.attrs.name, entry.attrs.name]);
       if (seen.has(id)) throw new Error('Duplicate JUnit test identifier: ' + id);
       seen.add(id);
       if (records.length >= MAX_TESTS) throw new Error('Too many JUnit XML testcases');
       const outcome = entry.marker === 'failure' || entry.marker === 'error' ? 'failed'
         : entry.marker === 'skipped' ? 'skipped' : 'passed';
-      const record = { testId: id, runId: normalizedRunId, outcome };
+      const record = { testId: id, runId: validatedRunId, outcome };
       if (entry.flakyFailures) {
         record.flaky = true;
         record.attemptCount = entry.flakyFailures + 1;
@@ -151,6 +156,7 @@ function junitXmlToRecords(xml, runId) {
       }
       records.push(record);
       suite.counts.tests++;
+      if (entry.flakyFailures) suite.counts.flakes++;
       if (entry.marker) {
         const key = entry.marker === 'failure' ? 'failures' : entry.marker === 'error' ? 'errors' : 'skipped';
         suite.counts[key]++;

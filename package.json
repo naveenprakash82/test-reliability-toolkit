@@ -17,7 +17,8 @@
     "analyze:manifest": "node src/reliability/manifestCli.js",
     "compare:priorities": "node src/reliability/comparePrioritiesCli.js",
     "test:browser": "npm --prefix demo/browser test",
-    "test:package": "node scripts/packageSmoke.js"
+    "test:package": "node scripts/packageSmoke.js",
+    "lint": "eslint . --max-warnings 0"
   },
   "dependencies": {
     "saxes": "6.0.0"
@@ -44,5 +45,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/naveenprakash82/test-reliability-toolkit.git"
+  },
+  "devDependencies": {
+    "eslint": "10.17.0",
+    "globals": "17.4.0"
   }
 }

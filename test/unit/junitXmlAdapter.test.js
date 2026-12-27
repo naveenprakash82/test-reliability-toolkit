@@ -85,9 +85,9 @@ test('rejects prefixed XML attributes even without namespace declarations', () =
   assert.throws(() => junitXmlToRecords('<testsuite name="s"><testcase name="a" x:meta="value"/></testsuite>', 'r'), /namespaces/);
 });
 
-test('normalizes run IDs for consistent multi-run analysis', () => {
+test('preserves exact run IDs for consistent multi-run analysis', () => {
   const records = junitXmlToRecords('<testsuite name="s"><testcase name="a"/></testsuite>', '  ci-42  ');
-  assert.equal(records[0].runId, 'ci-42');
+  assert.equal(records[0].runId, '  ci-42  ');
 });
 
 test('validates testcase duration even when the testcase is skipped', () => {

@@ -21,7 +21,7 @@ try {
   callNpm(['install', '--ignore-scripts', '--no-audit', '--no-fund', path.join(cwd, packed.filename)], cwd);
   const packageRoot = path.join(cwd, 'node_modules', 'test-reliability-toolkit');
   // Relative Markdown links must still resolve when reading the installed package.
-  const markdownFiles = ['README.md', ...fs.readdirSync(path.join(packageRoot, 'docs'))
+  const markdownFiles = ['README.md', ...fs.readdirSync(path.join(packageRoot, 'docs'), { recursive: true })
     .filter(file => file.endsWith('.md')).map(file => path.join('docs', file))];
   for (const file of markdownFiles) {
     const document = fs.readFileSync(path.join(packageRoot, file), 'utf8');
@@ -52,7 +52,9 @@ try {
   assert.equal(bad.status, 1);
   assert.equal(bad.stdout, '');
   assert.match(bad.stderr, /Unknown command/);
-  assert.ok(!fs.existsSync(path.join(cwd, 'node_modules', '@wdio')));
+  for (const devOnly of ['@wdio', '@playwright', 'playwright', 'eslint']) {
+    assert.ok(!fs.existsSync(path.join(cwd, 'node_modules', devOnly)), 'Unexpected runtime dependency: ' + devOnly);
+  }
   console.log('Packed CLI installed in a fresh directory; verified version, help, conversions, analysis, Maestro batch, manifest, priorities, and error handling.');
 } finally {
   fs.rmSync(cwd, { recursive: true, force: true });

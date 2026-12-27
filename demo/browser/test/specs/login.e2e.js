@@ -1,26 +1,30 @@
+const { test, expect } = require('@playwright/test');
 const LoginPage = require('../pageobjects/login.page');
 const { waitForResult } = require('../helpers/waitForResult');
 
-describe('Example sign in', () => {
-  beforeEach(async () => {
-    await LoginPage.open();
+test.describe('Example sign in', () => {
+  test.beforeEach(async ({ page }) => {
+    await new LoginPage(page).open();
   });
 
-  it('smoke: accepts known example credentials', async () => {
-    await LoginPage.signIn('demo', 'example-password');
-    await waitForResult(LoginPage.message, 'Signed in successfully');
-    await expect(LoginPage.message).toHaveText('Signed in successfully');
+  test('smoke: accepts known example credentials', async ({ page }) => {
+    const login = new LoginPage(page);
+    await login.signIn('demo', 'example-password');
+    await waitForResult(login.message, 'Signed in successfully');
+    await expect(login.message).toHaveText('Signed in successfully');
   });
 
-  it('rejects incorrect credentials', async () => {
-    await LoginPage.signIn('demo', 'incorrect');
-    await waitForResult(LoginPage.message, 'Invalid credentials');
-    await expect(LoginPage.message).toHaveText('Invalid credentials');
+  test('rejects incorrect credentials', async ({ page }) => {
+    const login = new LoginPage(page);
+    await login.signIn('demo', 'incorrect');
+    await waitForResult(login.message, 'Invalid credentials');
+    await expect(login.message).toHaveText('Invalid credentials');
   });
 
-  it('requires both fields', async () => {
-    await LoginPage.signIn('demo', '');
-    await waitForResult(LoginPage.message, 'Both fields are required');
-    await expect(LoginPage.message).toHaveText('Both fields are required');
+  test('requires both fields', async ({ page }) => {
+    const login = new LoginPage(page);
+    await login.signIn('demo', '');
+    await waitForResult(login.message, 'Both fields are required');
+    await expect(login.message).toHaveText('Both fields are required');
   });
 });

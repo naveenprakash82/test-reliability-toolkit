@@ -1,0 +1,224 @@
+{
+  "projects": 12,
+  "tests": 523,
+  "trainObservations": 155454,
+  "holdoutObservations": 155666,
+  "trainMixed": 2,
+  "holdoutMixed": 22,
+  "projectsWithHoldoutMixed": 4,
+  "countMismatches": 0,
+  "heuristic": {
+    "macroAveragePrecision": 0.1537430207016215,
+    "top10Hits": 3
+  },
+  "failureFrequency": {
+    "macroAveragePrecision": 0.15076683022543103,
+    "top10Hits": 3
+  },
+  "perProject": [
+    {
+      "project": "2fd/graphdoc",
+      "revision": "8be9dbff4c17fba2870c4a3eec773f4590cf0679",
+      "tests": 36,
+      "trainObservations": 11100,
+      "holdoutObservations": 11100,
+      "trainMixed": 0,
+      "holdoutMixed": 0,
+      "heuristic": {
+        "averagePrecision": null,
+        "top10Hits": 0
+      },
+      "failureFrequency": {
+        "averagePrecision": null,
+        "top10Hits": 0
+      }
+    },
+    {
+      "project": "apollographql/apollo-cache-persist",
+      "revision": "34ceed88117aba5f96674d63de19eca5d9431dc3",
+      "tests": 18,
+      "trainObservations": 5400,
+      "holdoutObservations": 5400,
+      "trainMixed": 0,
+      "holdoutMixed": 0,
+      "heuristic": {
+        "averagePrecision": null,
+        "top10Hits": 0
+      },
+      "failureFrequency": {
+        "averagePrecision": null,
+        "top10Hits": 0
+      }
+    },
+    {
+      "project": "apollographql/apollo-client-devtools",
+      "revision": "487c94a45aed3de5de0335d20325798ed85eada0",
+      "tests": 59,
+      "trainObservations": 17700,
+      "holdoutObservations": 17700,
+      "trainMixed": 0,
+      "holdoutMixed": 17,
+      "heuristic": {
+        "averagePrecision": 0.22020793890441104,
+        "top10Hits": 1
+      },
+      "failureFrequency": {
+        "averagePrecision": 0.22020793890441104,
+        "top10Hits": 1
+      }
+    },
+    {
+      "project": "atomiks/tippyjs-react",
+      "revision": "2699f0450c28a92cd5bbd402573ce9ed64252899",
+      "tests": 37,
+      "trainObservations": 11100,
+      "holdoutObservations": 11100,
+      "trainMixed": 0,
+      "holdoutMixed": 1,
+      "heuristic": {
+        "averagePrecision": 0.25,
+        "top10Hits": 1
+      },
+      "failureFrequency": {
+        "averagePrecision": 0.25,
+        "top10Hits": 1
+      }
+    },
+    {
+      "project": "aws-actions/configure-aws-credentials",
+      "revision": "0270d0bcecaf2c76c8fbf7bf3de0d65a6d06e076",
+      "tests": 45,
+      "trainObservations": 13500,
+      "holdoutObservations": 13500,
+      "trainMixed": 0,
+      "holdoutMixed": 0,
+      "heuristic": {
+        "averagePrecision": null,
+        "top10Hits": 0
+      },
+      "failureFrequency": {
+        "averagePrecision": null,
+        "top10Hits": 0
+      }
+    },
+    {
+      "project": "babel/preset-modules",
+      "revision": "488d2199bab1fc2bf10421edc6660c86d30b2dd0",
+      "tests": 61,
+      "trainObservations": 18300,
+      "holdoutObservations": 18300,
+      "trainMixed": 0,
+      "holdoutMixed": 2,
+      "heuristic": {
+        "averagePrecision": 0.026948051948051947,
+        "top10Hits": 0
+      },
+      "failureFrequency": {
+        "averagePrecision": 0.026948051948051947,
+        "top10Hits": 0
+      }
+    },
+    {
+      "project": "bubenshchykov/ngrok",
+      "revision": "94bfeeed4d62ed10a5c60c220a36e1e00ea5957d",
+      "tests": 71,
+      "trainObservations": 19254,
+      "holdoutObservations": 19466,
+      "trainMixed": 2,
+      "holdoutMixed": 2,
+      "heuristic": {
+        "averagePrecision": 0.11781609195402298,
+        "top10Hits": 1
+      },
+      "failureFrequency": {
+        "averagePrecision": 0.10591133004926108,
+        "top10Hits": 1
+      }
+    },
+    {
+      "project": "cyrilwanner/next-compose-plugins",
+      "revision": "d81db51821f92a8872930ed630eb064e3fb82e04",
+      "tests": 27,
+      "trainObservations": 8100,
+      "holdoutObservations": 8100,
+      "trainMixed": 0,
+      "holdoutMixed": 0,
+      "heuristic": {
+        "averagePrecision": null,
+        "top10Hits": 0
+      },
+      "failureFrequency": {
+        "averagePrecision": null,
+        "top10Hits": 0
+      }
+    },
+    {
+      "project": "ds300/derivablejs",
+      "revision": "f334daa1950940d09751f86630ce9af2041f9b69",
+      "tests": 77,
+      "trainObservations": 23100,
+      "holdoutObservations": 23100,
+      "trainMixed": 0,
+      "holdoutMixed": 0,
+      "heuristic": {
+        "averagePrecision": null,
+        "top10Hits": 0
+      },
+      "failureFrequency": {
+        "averagePrecision": null,
+        "top10Hits": 0
+      }
+    },
+    {
+      "project": "jsonresume/resume-cli",
+      "revision": "0f7f57c16bc5700f2dbb6309d3cbcd2547af2687",
+      "tests": 18,
+      "trainObservations": 5400,
+      "holdoutObservations": 5400,
+      "trainMixed": 0,
+      "holdoutMixed": 0,
+      "heuristic": {
+        "averagePrecision": null,
+        "top10Hits": 0
+      },
+      "failureFrequency": {
+        "averagePrecision": null,
+        "top10Hits": 0
+      }
+    },
+    {
+      "project": "lukeraymonddowning/whenipress",
+      "revision": "294b7f1b8929865958c054fe652d232caa9bad75",
+      "tests": 34,
+      "trainObservations": 10200,
+      "holdoutObservations": 10200,
+      "trainMixed": 0,
+      "holdoutMixed": 0,
+      "heuristic": {
+        "averagePrecision": null,
+        "top10Hits": 0
+      },
+      "failureFrequency": {
+        "averagePrecision": null,
+        "top10Hits": 0
+      }
+    },
+    {
+      "project": "zeke/semantic-pull-requests",
+      "revision": "f4916f442d077624ea7bc24751be187be3c3ac9f",
+      "tests": 40,
+      "trainObservations": 12300,
+      "holdoutObservations": 12300,
+      "trainMixed": 0,
+      "holdoutMixed": 0,
+      "heuristic": {
+        "averagePrecision": null,
+        "top10Hits": 0
+      },
+      "failureFrequency": {
+        "averagePrecision": null,
+        "top10Hits": 0
+      }
+    }
+  ]
+}
