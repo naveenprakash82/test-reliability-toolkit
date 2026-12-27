@@ -33,10 +33,18 @@ test('rejects repeated file paths', () => {
     assert.throws(() => buildSummary(['jest','ci-1',a,'ci-2',a]), /each run needs its own report/);
   });
 });
-test('rejects a symlink alias of the same report', () => {
+test('rejects a symlink alias of the same report', t => {
   withFiles([report('passed')], ([a]) => {
     const alias = path.join(path.dirname(a),'alias.json');
-    fs.symlinkSync(a,alias);
+    try {
+      fs.symlinkSync(a, alias, 'file');
+    } catch (error) {
+      if (process.platform === 'win32' && ['EPERM', 'EACCES'].includes(error.code)) {
+        t.skip('Creating a file symlink requires Windows permissions; hard-link checks remain required');
+        return;
+      }
+      throw error;
+    }
     assert.throws(() => buildSummary(['jest','ci-1',a,'ci-2',alias]), /each run needs its own report/);
   });
 });

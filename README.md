@@ -16,8 +16,7 @@ You'll need Node.js 22.19 or later and npm. No browser, emulator or CI account i
 git clone https://github.com/naveenprakash82/test-reliability-toolkit.git
 cd test-reliability-toolkit
 npm ci
-f=test/fixtures/maestro-android
-node bin/test-reliability-toolkit.js analyze:batch junit maestro-pass "$f/pass.xml" maestro-fail "$f/fail.xml"
+node bin/test-reliability-toolkit.js analyze:batch junit maestro-pass test/fixtures/maestro-android/pass.xml maestro-fail test/fixtures/maestro-android/fail.xml
 ```
 
 The input is two actual Maestro JUnit reports from [an Android API 34 emulator run](https://github.com/naveenprakash82/test-reliability-toolkit/actions/runs/50358998397), with one successful flow and one deliberately failing flow. Both contain the same testcase identity. The second report includes this failure element:
