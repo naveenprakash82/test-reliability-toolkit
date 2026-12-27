@@ -1,6 +1,6 @@
 # ADR 0003: Descriptive outcomes and separate ranking
 
-**Status:** Recorded implementation; rationale pending maintainer review.
+**Status:** Recorded implementation.
 
 **Decision:** Store one final result per test/run, with retries as additional evidence. Count skips and absent tests separately. Keep investigation ranking separate from descriptive statistics and expose its fixed weights.
 

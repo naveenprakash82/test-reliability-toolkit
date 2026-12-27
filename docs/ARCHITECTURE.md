@@ -17,7 +17,7 @@ JUnit XML ------/                  timing, retry metadata    |--> missing-run co
 
 A retry is part of the same execution, not another CI run. A recovered pass contributes a pass with retry evidence; an exhausted retry remains a failure. This keeps the run denominator meaningful and lets engineers distinguish pass-on-retry from a clean pass.
 
-The adapter constructs test identity using reporter-provided suite/class/name or file/title fields. Run identity is supplied by the caller. Both identities preserve their original text, including surrounding whitespace, case and Unicode representation. Blank and non-string IDs are rejected. Composite identifiers that cannot be unambiguously split are rejected rather than rewritten. Duplicate pairs are rejected. The toolkit does not guess when a renamed test or relocated suite represents the same test.
+The adapter constructs test identity using reporter-provided suite/class/name or file/title fields. Run identity is supplied by the caller. Both identities preserve their original text, including surrounding whitespace, case and Unicode representation. Blank and non-string IDs are rejected. Composite identifiers that cannot be unambiguously split at the reserved ` :: ` separator are rejected with their exact components, report and run rather than rewritten. Unspaced `::` is supported when the resulting tuple is unambiguous. Duplicate pairs are rejected. The toolkit does not guess when a renamed test or relocated suite represents the same test.
 
 ### Separate missing, skipped and unavailable evidence
 
@@ -27,7 +27,7 @@ A skipped test has a recorded outcome; an absent test has no recorded outcome fo
 
 The adapters implement only documented reporter structures. They reject contradictory outcomes or declared counts. The JUnit parser rejects DTDs, processing instructions and unsupported namespaces; the exact Surefire schema hint is accepted only as inert metadata. No external schema is fetched. JUnit reports are capped at 1 MiB, 100 suites and 5,000 testcases; batch and manifest paths have additional byte and run limits.
 
-The manifest resolves relative paths under its own directory, rejects duplicate resolved paths, and warns about byte-identical reports (using raw bytes) and rejects duplicate device/inode identities when available. It cannot prove that those reports came from separate CI executions. Keep the original artifacts and use stable run IDs.
+The manifest resolves relative paths under its own directory, rejects duplicate resolved paths, and warns about byte-identical reports (using raw bytes) and checks potential hard-link aliases using precise BigInt device/inode metadata, link counts and matching raw-byte digests. Physical alias detection is best-effort on filesystems with unreliable metadata. It cannot prove that those reports came from separate CI executions. Keep the original artifacts and use stable run IDs.
 
 ### Keep scoring inspectable
 

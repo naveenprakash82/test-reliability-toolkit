@@ -45,7 +45,7 @@ function readBounded(canonical, { maxBytes = MAX_REPORT_BYTES, remainingBytes = 
     }
     const flags = fs.constants.O_RDONLY | (fs.constants.O_NONBLOCK ?? 0) | (fs.constants.O_NOFOLLOW ?? 0);
     fd = fs.openSync(canonical, flags);
-    const stat = fs.fstatSync(fd);
+    const stat = fs.fstatSync(fd, { bigint: true });
     if (!stat.isFile()) throw new InputError('NOT_REGULAR_FILE', label + ' must be a regular file: ' + file);
     checkSize(stat.size, maxBytes, label, remainingBytes);
     const limit = Math.min(maxBytes, remainingBytes);
@@ -60,7 +60,11 @@ function readBounded(canonical, { maxBytes = MAX_REPORT_BYTES, remainingBytes = 
       checkSize(size, maxBytes, label, remainingBytes);
       chunks.push(chunk.subarray(0, count));
     }
-    return { bytes: Buffer.concat(chunks, size), physicalId: stat.ino ? stat.dev + ':' + stat.ino : null };
+    // File IDs can exceed Number.MAX_SAFE_INTEGER, notably on Windows.
+    // Match distinct paths physically only when the descriptor reports hard links.
+    // Zero or unavailable inode/link metadata cannot establish an alias.
+    const physicalId = stat.ino > 0n && stat.nlink > 1n ? stat.dev + ':' + stat.ino : null;
+    return { bytes: Buffer.concat(chunks, size), physicalId };
   } catch (cause) {
     if (cause instanceof InputError) throw cause;
     throw new InputError('READ_FAILED', 'Cannot read ' + label.toLowerCase() + ' ' + file + ': ' + cause.message, { cause });
@@ -129,18 +133,21 @@ function loadReportCollection(format, entries, { base, warn = () => {} } = {}) {
       maxBytes, remainingBytes: MAX_TOTAL_REPORT_BYTES - total,
       label: format === 'junit' ? 'JUnit report' : 'Report', file
     });
-    if (physicalId && physical.has(physicalId)) throw duplicate(physical.get(physicalId));
-    paths.set(canonical, runId);
-    if (physicalId) physical.set(physicalId, runId);
-    total += bytes.length;
     const hash = crypto.createHash('sha256').update(bytes).digest('hex');
+    // Some filesystems expose nonunique file IDs. Corroborate an apparent
+    // hard-link match with the bytes read; separately copied reports still warn.
+    const physicalKey = physicalId && physicalId + ':' + hash;
+    if (physicalKey && physical.has(physicalKey)) throw duplicate(physical.get(physicalKey));
+    paths.set(canonical, runId);
+    if (physicalKey) physical.set(physicalKey, runId);
+    total += bytes.length;
     if (digests.has(hash)) {
       warn('Reports for runs "' + digests.get(hash) + '" and "' + runId + '" are byte-identical; confirm they are separate executions.');
     } else {
       digests.set(hash, runId);
     }
     const text = decode(bytes, file);
-    return { runId, report: format === 'junit' ? text : parseJson(text, file) };
+    return { runId, file, report: format === 'junit' ? text : parseJson(text, file) };
   });
 }
 

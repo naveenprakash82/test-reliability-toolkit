@@ -5,8 +5,8 @@
 - Added local JUnit XML conversion, batch and manifest analysis, separate missing-run coverage, and report size limits.
 - Verified controlled Maestro Android API 34 / 2.14.0 JUnit reports; verified native Jest 30.4.2 and Surefire 3.5.6 retry fixtures. Inconsistent Surefire 3.5.4 suite totals are rejected.
 - Added an installable local tarball CLI and package smoke check. The npm package remains private/unpublished; the optional browser demo has its own dependency lockfile.
-- Preserve exact test and run IDs; previous batch/JUnit trimming is removed. Ambiguous composite reporter identities fail rather than collapse.
-- Unified bounded UTF-8 report loading and typed input/usage errors; added lint checks.
+- Preserve exact test and run IDs; previous batch/JUnit trimming is removed. Ambiguous composite reporter identities fail with the exact components and report/run context rather than collapse.
+- Unified bounded UTF-8 report loading and typed input/usage errors; added lint checks and precision-safe, corroborated hard-link checks.
 - Consolidated documentation, added research references and architectural decision records, and recorded a reproducible public RAFT aggregate baseline comparison.
 
 The draft proposes moving the optional browser demo to pinned Playwright after WebdriverIO transitive advisories proved incompatible with safe overrides; the browser audit is blocking again. The current candidate has not been released; see [draft release notes](docs/releases/v1.1.0.md).

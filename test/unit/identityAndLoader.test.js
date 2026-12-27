@@ -88,3 +88,79 @@ test('standalone CLI usage is formatted through UsageError, not message matching
     assert.ok(r.stderr.startsWith('Usage: test-reliability-toolkit ' + cmd + ' '));
   }
 });
+
+test('physical IDs preserve Windows-sized file IDs and require corroborating hard-link evidence', t => {
+  const { dir, write } = files(t);
+  const first = write('first.json', jest);
+  const second = write('second.json', jest);
+  const different = write('different.json', { testResults: [] });
+  const alias = path.join(dir, 'alias.json');
+  fs.linkSync(first, alias);
+  const actual = fs.fstatSync;
+  const original = new Map([first, second, different].map(file => [fs.statSync(file, { bigint: true }).ino, file]));
+  const high = 2n ** 53n;
+  assert.equal(Number(high), Number(high + 1n));
+  const mock = t.mock.method(fs, 'fstatSync', (fd, options) => {
+    // This also prevents a regression that silently reintroduces Number stats.
+    assert.equal(options?.bigint, true);
+    const stat = actual(fd, options);
+    const file = original.get(stat.ino);
+    stat.dev = 123n;
+    stat.nlink = 2n;
+    stat.ino = file === second ? high + 1n : high;
+    return stat;
+  });
+  assert.equal(buildSummary(['jest', 'a', first, 'b', second], () => {})[0].totalRuns, 2);
+  // The same exact reported ID may still refer to different files.
+  assert.equal(buildSummary(['jest', 'a', first, 'b', different], () => {})[0].totalRuns, 2);
+  assert.throws(() => buildSummary(['jest', 'a', first, 'b', alias]), { code: 'DUPLICATE_REPORT' });
+  mock.mock.restore();
+  t.mock.method(fs, 'fstatSync', (fd, options) => {
+    const stat = actual(fd, options);
+    stat.dev = 123n;
+    stat.ino = high;
+    stat.nlink = 1n;
+    return stat;
+  });
+  // Identical IDs and identical bytes alone do not establish a hard link.
+  const warns = [];
+  assert.equal(buildSummary(['jest', 'a', first, 'b', second], msg => warns.push(msg))[0].totalRuns, 2);
+  assert.match(warns[0], /byte-identical/);
+  assert.throws(() => buildSummary(['jest', 'a', first, 'b', first]), { code: 'DUPLICATE_REPORT' });
+});
+
+test('reserved separator failures identify exact reporter components and source in all CLI modes', t => {
+  const { write } = files(t);
+  const cli = path.resolve(__dirname, '../../bin/test-reliability-toolkit.js');
+  const name = 'before :: after';
+  const cases = [
+    ['jest', 'json', jestJsonToRecords, { testResults: [{ name: 'suite', assertionResults: [{ fullName: name, status: 'passed' }] }] }],
+    ['playwright', 'json', playwrightJsonToRecords, { suites: [{ title: 'suite', suites: [], specs: [{ title: name,
+      tests: [{ projectName: 'chromium', results: [{ status: 'passed' }] }] }] }] }],
+    ['junit', 'xml', junitXmlToRecords, '<testsuite name="suite"><testcase name="' + name + '"/></testsuite>']
+  ];
+  for (const [format, extension, convert, report] of cases) {
+    assert.throws(() => convert(report, 'run'), error => error.code === 'AMBIGUOUS_TEST_ID' &&
+      error.parts.includes(name) && error.message.includes(JSON.stringify(name)));
+    const fileName = format + '.' + extension;
+    const file = write(fileName, report);
+    const manifest = write(format + '-manifest.json', { format, runs: [{ runId: 'run', file: fileName }] });
+    for (const args of [[format + ':convert', 'run', file], ['analyze:batch', format, 'run', file],
+      ['analyze:manifest', manifest]]) {
+      const result = spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
+      assert.equal(result.status, 1, result.stderr);
+      assert.equal(result.stdout, '');
+      assert.ok(result.stderr.includes(format + ' report'), result.stderr);
+      assert.ok(result.stderr.includes(JSON.stringify(name)), result.stderr);
+      assert.ok(result.stderr.includes(fileName), result.stderr);
+      assert.ok(result.stderr.includes('run "run"'), result.stderr);
+    }
+    // A literal unspaced double colon is not the reserved separator.
+    const valid = typeof report === 'string' ? report.replace(name, 'before::after') :
+      JSON.parse(JSON.stringify(report).replace(name, 'before::after'));
+    const validFile = write(format + '-valid.' + extension, valid);
+    const result = spawnSync(process.execPath, [cli, format + ':convert', 'run', validFile], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    assert.ok(JSON.parse(result.stdout)[0].testId.includes('before::after'));
+  }
+});

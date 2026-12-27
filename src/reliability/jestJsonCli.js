@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 const { loadReport } = require('./reportLoader');
+const { withReportIdentityContext } = require('./identity');
 const { UsageError } = require('./inputErrors');
 const { jestJsonToRecords } = require('./jestJsonAdapter');
 
@@ -9,7 +10,9 @@ function main(args = process.argv.slice(2)) {
   }
   const [runId, file] = args;
   const report = loadReport('jest', file);
-  process.stdout.write(JSON.stringify(jestJsonToRecords(report, runId), null, 2) + '\n');
+  const records = withReportIdentityContext({ format: 'jest', runId, file },
+    () => jestJsonToRecords(report, runId));
+  process.stdout.write(JSON.stringify(records, null, 2) + '\n');
 }
 
 if (require.main === module) {
