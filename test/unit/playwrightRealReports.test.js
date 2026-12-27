@@ -39,7 +39,7 @@ for (const version of ['1.66.1', '1.40.0']) {
         assert.deepEqual([row.outcome, row.flaky, row.attemptCount], values, title);
       }
     }
-    // Playwright's own totals are an independent check on the conversion.
+    // Playwright's own totals provide a reporter-side check.
     const count = filter => records.filter(filter).length;
     assert.equal(count(r => r.outcome === 'passed' && !r.flaky), report.stats.expected);
     assert.equal(count(r => r.flaky), report.stats.flaky);
@@ -63,7 +63,7 @@ test('unknown expected statuses are rejected', () => {
 });
 
 test('actual Playwright 1.50.0 and browser demo reports agree with native totals', () => {
-  for (const name of ['independent-playwright-1.50.0.json', 'browser-demo-1.66.1.json']) {
+  for (const name of ['additional-playwright-1.50.0.json', 'browser-demo-1.66.1.json']) {
     const file = path.resolve(__dirname, '../fixtures/playwright-json', name);
     const report = JSON.parse(fs.readFileSync(file, 'utf8'));
     const records = playwrightJsonToRecords(report, 'native');
@@ -123,4 +123,52 @@ test('explicit null expected status is malformed, not an omitted legacy field', 
     { projectName: '', expectedStatus: null, results: [{ status: 'passed' }] }
   ] }] }] };
   assert.throws(() => playwrightJsonToRecords(report, 'r'), /expected status/);
+});
+
+for (const version of ['1.40.0', '1.50.0', '1.66.1']) {
+  test('native Playwright ' + version + ' serial reruns and skipped retries retain evidence', () => {
+    const file = path.resolve(__dirname, '../fixtures/playwright-json/retry-edge-' + version + '.json');
+    const report = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const records = playwrightJsonToRecords(report, 'retry-edge');
+    assert.equal(records.length, 3);
+    const rows = new Map(records.map(row => [row.testId, row]));
+    const earlierId = 'retry-edge.spec.js :: retry-edge.spec.js :: serial group :: earlier test :: project-a';
+    const laterId = 'retry-edge.spec.js :: retry-edge.spec.js :: serial group :: later test :: project-a';
+    const skippedId = 'retry-edge.spec.js :: retry-edge.spec.js :: skipped on retry :: project-a';
+    const earlier = rows.get(earlierId);
+    const later = rows.get(laterId);
+    const skipped = rows.get(skippedId);
+    const outer = report.suites[0];
+    const serial = outer.suites[0].specs[0].tests[0];
+    const skip = outer.specs.find(spec => spec.title === 'skipped on retry').tests[0];
+    assert.deepEqual(serial.results.map(attempt => attempt.status), ['passed', 'failed']);
+    assert.equal(serial.status, 'flaky');
+    assert.deepEqual(skip.results.map(attempt => attempt.status), ['failed', 'skipped']);
+    assert.equal(skip.expectedStatus, 'skipped');
+    assert.equal(skip.status, 'flaky');
+    assert.deepEqual([earlier.outcome, earlier.flaky, earlier.attemptCount, earlier.retryCount, earlier.durationMs],
+      ['passed', true, 2, 1, serial.results[0].duration]);
+    assert.deepEqual([skipped.outcome, skipped.flaky, skipped.attemptCount, skipped.retryCount, skipped.durationMs],
+      ['failed', false, 2, 1, skip.results[0].duration]);
+    assert.deepEqual([later.outcome, later.flaky], ['failed', false]);
+    const { analyzeRuns } = require('../../src/reliability/analyzeRuns');
+    const summaries = new Map(analyzeRuns(records).map(row => [row.testId, row]));
+    assert.equal(summaries.get(earlierId).flakyPasses, 1);
+    assert.equal(summaries.get(earlierId).executed, 1);
+    assert.equal(summaries.get(skippedId).failureRate, 1);
+    const cli = path.resolve(__dirname, '../../bin/test-reliability-toolkit.js');
+    assert.deepEqual(JSON.parse(execFileSync(process.execPath, [cli, 'playwright:convert', 'retry-edge', file])), records);
+    const batch = JSON.parse(execFileSync(process.execPath, [cli, 'analyze:batch', 'playwright', 'retry-edge', file]));
+    assert.equal(batch.length, 3);
+    assert.equal(batch.find(row => row.testId === skippedId).failureRate, 1);
+  });
+}
+
+test('interruption or an unexpected skip cannot justify a contradictory flaky status', () => {
+  for (const [expectedStatus, second] of [['passed', 'skipped'], ['skipped', 'interrupted']]) {
+    const report = { suites: [{ title: 'a.spec.js', specs: [{ title: 't', tests: [
+      { projectName: '', expectedStatus, status: 'flaky', results: [{ status: 'failed' }, { status: second }] }
+    ] }] }] };
+    assert.throws(() => playwrightJsonToRecords(report, 'r'), /flaky status/);
+  }
 });

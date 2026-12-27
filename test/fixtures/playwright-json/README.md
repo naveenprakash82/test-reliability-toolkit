@@ -14,11 +14,11 @@ Exit 1 is expected because some tests deliberately fail. Each report contains te
 
 The only edits replace the scratch directory with `/workspace` and, where present, the Node.js executable path with `node`. IDs, timings, statuses and error text are otherwise unmodified and will vary between runs.
 
-## Independent reporter and cancellation checks
+## Additional reporter and cancellation checks
 
-The additional `independent-playwright-1.50.0.json` was generated with Node.js 24.24.0, Playwright 1.50.0 and two configured browser projects (the tests are browserless). Copy `independent-generator/` to scratch, install `@playwright/test@1.50.0` and run the JSON reporter; intentional test failures yield exit 1. The existing demo generated `browser-demo-1.66.1.json` with the demo's locked Playwright 1.66.1 and Chromium 158.0.8127.0 via its supported `CHROME_BINARY` option. All seven browser tests passed (exit 0).
+The additional `additional-playwright-1.50.0.json` was generated with Node.js 24.24.0, Playwright 1.50.0 and two configured browser projects (the tests are browserless). Copy `additional-generator/` to scratch, install `@playwright/test@1.50.0` and run the JSON reporter; intentional test failures yield exit 1. The existing demo generated `browser-demo-1.66.1.json` with the demo's locked Playwright 1.66.1 and Chromium 158.0.8127.0 via its supported `CHROME_BINARY` option. All seven browser tests passed (exit 0).
 
-`interrupted.json` is the supplied SIGINT reproduction (exit 130). Independently generated `interrupted-with-unstarted.json` contains an interrupted test and an unstarted project; both are skipped by the native reporter. `retry-interrupted.json` contains a failed attempt followed by an interrupted retry, reported as unexpected (exit 130). These were generated through Playwright 1.66.1, Node.js 24.24.0 on Linux. For either cancellation-generator spec, copy the directory to scratch and install Playwright 1.66.1, then run:
+`interrupted.json` is the supplied SIGINT reproduction (exit 130). Additional `interrupted-with-unstarted.json` contains an interrupted test and an unstarted project; both are skipped by the native reporter. `retry-interrupted.json` contains a failed attempt followed by an interrupted retry, reported as unexpected (exit 130). These were generated through Playwright 1.66.1, Node.js 24.24.0 on Linux. For either cancellation-generator spec, copy the directory to scratch and install Playwright 1.66.1, then run:
 
 ```sh
 rm -f started.marker
@@ -30,3 +30,7 @@ wait "$pid"
 ```
 
 The retry spec writes the marker on retry only. Expect exit 130. Local scratch and executable paths were replaced with portable placeholders in saved fixtures; statuses, timings and test identities are unchanged.
+
+## Serial reruns and skipped retries
+
+The three `retry-edge-*.json` reports were generated on Linux, Node.js 24.24.0, with Playwright 1.40.0, 1.50.0 and 1.66.1. Copy `retry-edge-generator/` to scratch and install the exact Playwright version; run `node node_modules/playwright/cli.js test --reporter=json` (exit 1 is expected). Set `PLAYWRIGHT_JSON_OUTPUT_FILE=report.json` for newer versions; 1.40.0 writes JSON to stdout. The earlier serial test passes then fails as the group reruns, the later test fails, and a separate failed test calls `test.skip()` on retry. Playwright reports the earlier and skipped-retry tests as flaky. The toolkit records a flaky pass only for the earlier test; the skipped retry has no completed expected result and remains a failure. Local scratch paths were replaced with portable placeholders. These are controlled project tests, not external adoption evidence.

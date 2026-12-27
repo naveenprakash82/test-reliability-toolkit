@@ -9,9 +9,9 @@ function attemptOutcome(status, expected) {
 
 /**
  * Convert Playwright's built-in JSON reporter output to analyzeRuns records.
- * The final completed attempt, compared with the test's expected status,
- * determines the outcome. Retry attempts remain within one execution, with explicit metadata
- * for tests that recovered.
+ * Any completed attempt matching the expected status counts as a pass;
+ * mixed completed outcomes count as flaky regardless of attempt order.
+ * Retries remain within one execution.
  */
 function playwrightJsonToRecords(report, runId) {
   validateId(runId, 'runId');
@@ -52,16 +52,21 @@ function playwrightJsonToRecords(report, runId) {
             throw new TypeError('Unsupported Playwright attempt status: ' + String(attempt?.status));
           }
         }
-        // A canceled/never-started retry must not erase a completed failure.
-        // Playwright considers interrupted-only executions skipped, not failed.
-        const final = test.results.findLast(attempt => attemptOutcome(attempt.status, expected) !== 'skipped');
-        const outcome = final ? attemptOutcome(final.status, expected)
+        // Serial-group reruns can fail after an earlier pass. Keep any
+        // completed expected outcome, but never turn a skipped retry into a pass.
+        const outcomes = test.results.map(attempt => attemptOutcome(attempt.status, expected));
+        const deciding = outcomes.includes('passed') ? 'passed' : 'failed';
+        const final = test.results[outcomes.lastIndexOf(deciding)];
+        const outcome = final ? deciding
           : test.results.length > 0 || test.status === 'skipped' ? 'skipped' : null;
         if (!outcome) throw new TypeError('Unsupported Playwright status: ' + String(test.status));
-        const flaky = outcome === 'passed' &&
-          test.results.some(attempt => attemptOutcome(attempt.status, expected) === 'failed');
-        if (test.status === 'flaky' && !flaky) {
-          throw new TypeError('Playwright flaky status requires an unexpected attempt followed by an expected one');
+        const flaky = outcome === 'passed' && outcomes.includes('failed');
+        // test.skip() on retry changes expectedStatus to skipped. Playwright calls
+        // a failed attempt followed by that expected skip flaky, but no attempt passed.
+        const expectedSkip = outcome === 'failed' && expected === 'skipped' &&
+          test.results.some(attempt => attempt.status === 'skipped');
+        if (test.status === 'flaky' && !flaky && !expectedSkip) {
+          throw new TypeError('Playwright flaky status requires mixed completed outcomes or a failed attempt and an expected skip');
         }
         const record = { testId: id, runId, outcome, attemptCount: test.results.length, retryCount: Math.max(0, test.results.length - 1), flaky };
         if (outcome !== 'skipped' && final && final.duration != null) {

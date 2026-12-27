@@ -14,6 +14,6 @@ Run IDs are preserved verbatim and must be nonblank and exactly unique. Leading/
 
 The batch CLI accepts at most 100 runs, requires regular report files, limits JSON reports to 20 MiB each (JUnit XML to 1 MiB each), and limits the combined input to 32 MiB. It checks file sizes before reading them. For a local manifest with path containment, use [multi-run report manifest](ci-report-manifest.md). These limits reduce accidental memory exhaustion; they do not make untrusted reports safe to share or prove CI run provenance.
 
-Each test summary includes `totalRuns`, `observedRuns`, `runsSeen`, and `missingRuns`. Missing tests are not counted as skipped. Failure rates use executed outcomes only, so compare rates together with observation coverage and `insufficientEvidence`. The Playwright adapter uses the final retry outcome per run; retries do not count as independent executions.
+Each test summary includes `totalRuns`, `observedRuns`, `runsSeen`, and `missingRuns`. Missing tests are not counted as skipped. Failure rates use executed outcomes only, so compare rates together with observation coverage and `insufficientEvidence`. The Playwright adapter counts a pass when a completed attempt meets the expected outcome, flags mixed completed outcomes, and keeps a failure if all completed attempts were unexpected; retries do not count as independent executions.
 
 This analysis is descriptive, not predictive. Only use synthetic or authorized test reports.
