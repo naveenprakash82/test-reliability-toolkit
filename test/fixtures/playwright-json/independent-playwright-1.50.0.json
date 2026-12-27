@@ -1,0 +1,1185 @@
+{
+  "config": {
+    "configFile": "/workspace/playwright.config.cjs",
+    "rootDir": "/workspace/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 15000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/workspace/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {},
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/workspace/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/workspace/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {},
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/workspace/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.50.0",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "flat.spec.js",
+      "file": "flat.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ordinary pass",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 6,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T01:50:42.209Z",
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72ce12e54c7cb3bf27e0-31dc3277d575b4b973a7",
+          "file": "flat.spec.js",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "unexpected failure",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "failed",
+                  "duration": 3,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/tests/flat.spec.js:3:44",
+                    "matcherResult": {
+                      "actual": 1,
+                      "expected": 2,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/workspace/tests/flat.spec.js",
+                      "column": 44,
+                      "line": 3
+                    },
+                    "snippet": "  1 | const { test, expect } = require('@playwright/test');\n  2 | test('ordinary pass', () => expect(1).toBe(1));\n> 3 | test('unexpected failure', () => expect(1).toBe(2));\n    |                                            ^\n  4 | test('expected failure', () => { test.fail(); expect(1).toBe(2); });\n  5 | test('unexpected pass', () => { test.fail(); expect(1).toBe(1); });\n  6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/tests/flat.spec.js",
+                        "column": 44,
+                        "line": 3
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  1 | const { test, expect } = require('@playwright/test');\n  2 | test('ordinary pass', () => expect(1).toBe(1));\n> 3 | test('unexpected failure', () => expect(1).toBe(2));\n    |                                            ^\n  4 | test('expected failure', () => { test.fail(); expect(1).toBe(2); });\n  5 | test('unexpected pass', () => { test.fail(); expect(1).toBe(1); });\n  6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));\n    at /workspace/tests/flat.spec.js:3:44"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T01:50:42.225Z",
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/workspace/tests/flat.spec.js",
+                    "column": 44,
+                    "line": 3
+                  }
+                },
+                {
+                  "workerIndex": 2,
+                  "status": "failed",
+                  "duration": 11,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/tests/flat.spec.js:3:44",
+                    "matcherResult": {
+                      "actual": 1,
+                      "expected": 2,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/workspace/tests/flat.spec.js",
+                      "column": 44,
+                      "line": 3
+                    },
+                    "snippet": "  1 | const { test, expect } = require('@playwright/test');\n  2 | test('ordinary pass', () => expect(1).toBe(1));\n> 3 | test('unexpected failure', () => expect(1).toBe(2));\n    |                                            ^\n  4 | test('expected failure', () => { test.fail(); expect(1).toBe(2); });\n  5 | test('unexpected pass', () => { test.fail(); expect(1).toBe(1); });\n  6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/tests/flat.spec.js",
+                        "column": 44,
+                        "line": 3
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  1 | const { test, expect } = require('@playwright/test');\n  2 | test('ordinary pass', () => expect(1).toBe(1));\n> 3 | test('unexpected failure', () => expect(1).toBe(2));\n    |                                            ^\n  4 | test('expected failure', () => { test.fail(); expect(1).toBe(2); });\n  5 | test('unexpected pass', () => { test.fail(); expect(1).toBe(1); });\n  6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));\n    at /workspace/tests/flat.spec.js:3:44"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-12-27T01:50:42.745Z",
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/workspace/tests/flat.spec.js",
+                    "column": 44,
+                    "line": 3
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "72ce12e54c7cb3bf27e0-b1a1c55e2e647be28657",
+          "file": "flat.spec.js",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "expected failure",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "fail"
+                }
+              ],
+              "expectedStatus": "failed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "status": "failed",
+                  "duration": 9,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/tests/flat.spec.js:4:57",
+                    "matcherResult": {
+                      "actual": 1,
+                      "expected": 2,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/workspace/tests/flat.spec.js",
+                      "column": 57,
+                      "line": 4
+                    },
+                    "snippet": "  2 | test('ordinary pass', () => expect(1).toBe(1));\n  3 | test('unexpected failure', () => expect(1).toBe(2));\n> 4 | test('expected failure', () => { test.fail(); expect(1).toBe(2); });\n    |                                                         ^\n  5 | test('unexpected pass', () => { test.fail(); expect(1).toBe(1); });\n  6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));\n  7 | test('unexpected pass then expected failure', ({}, info) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/tests/flat.spec.js",
+                        "column": 57,
+                        "line": 4
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  2 | test('ordinary pass', () => expect(1).toBe(1));\n  3 | test('unexpected failure', () => expect(1).toBe(2));\n> 4 | test('expected failure', () => { test.fail(); expect(1).toBe(2); });\n    |                                                         ^\n  5 | test('unexpected pass', () => { test.fail(); expect(1).toBe(1); });\n  6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));\n  7 | test('unexpected pass then expected failure', ({}, info) => {\n    at /workspace/tests/flat.spec.js:4:57"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T01:50:43.303Z",
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/workspace/tests/flat.spec.js",
+                    "column": 57,
+                    "line": 4
+                  }
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72ce12e54c7cb3bf27e0-8f90a68cea2f8ca9c214",
+          "file": "flat.spec.js",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "unexpected pass",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "fail"
+                }
+              ],
+              "expectedStatus": "failed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "status": "passed",
+                  "duration": 2,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T01:50:43.320Z",
+                  "attachments": []
+                },
+                {
+                  "workerIndex": 6,
+                  "status": "passed",
+                  "duration": 33,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-12-27T01:50:44.053Z",
+                  "attachments": []
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "72ce12e54c7cb3bf27e0-0867ab456bea2a56f86e",
+          "file": "flat.spec.js",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "retry then pass",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "status": "failed",
+                  "duration": 6,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at /workspace/tests/flat.spec.js:6:58",
+                    "matcherResult": {
+                      "actual": 0,
+                      "expected": 1,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/workspace/tests/flat.spec.js",
+                      "column": 58,
+                      "line": 6
+                    },
+                    "snippet": "  4 | test('expected failure', () => { test.fail(); expect(1).toBe(2); });\n  5 | test('unexpected pass', () => { test.fail(); expect(1).toBe(1); });\n> 6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));\n    |                                                          ^\n  7 | test('unexpected pass then expected failure', ({}, info) => {\n  8 |   test.fail(); expect(info.retry).toBe(0);\n  9 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/tests/flat.spec.js",
+                        "column": 58,
+                        "line": 6
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  4 | test('expected failure', () => { test.fail(); expect(1).toBe(2); });\n  5 | test('unexpected pass', () => { test.fail(); expect(1).toBe(1); });\n> 6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));\n    |                                                          ^\n  7 | test('unexpected pass then expected failure', ({}, info) => {\n  8 |   test.fail(); expect(info.retry).toBe(0);\n  9 | });\n    at /workspace/tests/flat.spec.js:6:58"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T01:50:44.791Z",
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/workspace/tests/flat.spec.js",
+                    "column": 58,
+                    "line": 6
+                  }
+                },
+                {
+                  "workerIndex": 10,
+                  "status": "passed",
+                  "duration": 7,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-12-27T01:50:45.310Z",
+                  "attachments": []
+                }
+              ],
+              "status": "flaky"
+            }
+          ],
+          "id": "72ce12e54c7cb3bf27e0-d3029b5f6e166c96ea0a",
+          "file": "flat.spec.js",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "unexpected pass then expected failure",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "fail"
+                }
+              ],
+              "expectedStatus": "failed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "status": "passed",
+                  "duration": 2,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T01:50:45.328Z",
+                  "attachments": []
+                },
+                {
+                  "workerIndex": 12,
+                  "status": "failed",
+                  "duration": 6,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/tests/flat.spec.js:8:35",
+                    "matcherResult": {
+                      "actual": 1,
+                      "expected": 0,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/workspace/tests/flat.spec.js",
+                      "column": 35,
+                      "line": 8
+                    },
+                    "snippet": "   6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));\n   7 | test('unexpected pass then expected failure', ({}, info) => {\n>  8 |   test.fail(); expect(info.retry).toBe(0);\n     |                                   ^\n   9 | });\n  10 | test.skip('skipped', () => {});\n  11 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/tests/flat.spec.js",
+                        "column": 35,
+                        "line": 8
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n   6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));\n   7 | test('unexpected pass then expected failure', ({}, info) => {\n>  8 |   test.fail(); expect(info.retry).toBe(0);\n     |                                   ^\n   9 | });\n  10 | test.skip('skipped', () => {});\n  11 |\n    at /workspace/tests/flat.spec.js:8:35"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-12-27T01:50:45.832Z",
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/workspace/tests/flat.spec.js",
+                    "column": 35,
+                    "line": 8
+                  }
+                }
+              ],
+              "status": "flaky"
+            }
+          ],
+          "id": "72ce12e54c7cb3bf27e0-ade06ee8a174d07a74dc",
+          "file": "flat.spec.js",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "skipped",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip"
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T01:50:45.852Z",
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "72ce12e54c7cb3bf27e0-2e15b3b05cda3f6ccd1d",
+          "file": "flat.spec.js",
+          "line": 10,
+          "column": 6
+        },
+        {
+          "title": "ordinary pass",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "status": "passed",
+                  "duration": 7,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T01:50:42.869Z",
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72ce12e54c7cb3bf27e0-151117d83779792b6e34",
+          "file": "flat.spec.js",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "unexpected failure",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "status": "failed",
+                  "duration": 4,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/tests/flat.spec.js:3:44",
+                    "matcherResult": {
+                      "actual": 1,
+                      "expected": 2,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/workspace/tests/flat.spec.js",
+                      "column": 44,
+                      "line": 3
+                    },
+                    "snippet": "  1 | const { test, expect } = require('@playwright/test');\n  2 | test('ordinary pass', () => expect(1).toBe(1));\n> 3 | test('unexpected failure', () => expect(1).toBe(2));\n    |                                            ^\n  4 | test('expected failure', () => { test.fail(); expect(1).toBe(2); });\n  5 | test('unexpected pass', () => { test.fail(); expect(1).toBe(1); });\n  6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/tests/flat.spec.js",
+                        "column": 44,
+                        "line": 3
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  1 | const { test, expect } = require('@playwright/test');\n  2 | test('ordinary pass', () => expect(1).toBe(1));\n> 3 | test('unexpected failure', () => expect(1).toBe(2));\n    |                                            ^\n  4 | test('expected failure', () => { test.fail(); expect(1).toBe(2); });\n  5 | test('unexpected pass', () => { test.fail(); expect(1).toBe(1); });\n  6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));\n    at /workspace/tests/flat.spec.js:3:44"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T01:50:42.883Z",
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/workspace/tests/flat.spec.js",
+                    "column": 44,
+                    "line": 3
+                  }
+                },
+                {
+                  "workerIndex": 5,
+                  "status": "failed",
+                  "duration": 14,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/tests/flat.spec.js:3:44",
+                    "matcherResult": {
+                      "actual": 1,
+                      "expected": 2,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/workspace/tests/flat.spec.js",
+                      "column": 44,
+                      "line": 3
+                    },
+                    "snippet": "  1 | const { test, expect } = require('@playwright/test');\n  2 | test('ordinary pass', () => expect(1).toBe(1));\n> 3 | test('unexpected failure', () => expect(1).toBe(2));\n    |                                            ^\n  4 | test('expected failure', () => { test.fail(); expect(1).toBe(2); });\n  5 | test('unexpected pass', () => { test.fail(); expect(1).toBe(1); });\n  6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/tests/flat.spec.js",
+                        "column": 44,
+                        "line": 3
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  1 | const { test, expect } = require('@playwright/test');\n  2 | test('ordinary pass', () => expect(1).toBe(1));\n> 3 | test('unexpected failure', () => expect(1).toBe(2));\n    |                                            ^\n  4 | test('expected failure', () => { test.fail(); expect(1).toBe(2); });\n  5 | test('unexpected pass', () => { test.fail(); expect(1).toBe(1); });\n  6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));\n    at /workspace/tests/flat.spec.js:3:44"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-12-27T01:50:43.485Z",
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/workspace/tests/flat.spec.js",
+                    "column": 44,
+                    "line": 3
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "72ce12e54c7cb3bf27e0-88ad8aad62ef24e6a2cc",
+          "file": "flat.spec.js",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "expected failure",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "fail"
+                }
+              ],
+              "expectedStatus": "failed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "status": "failed",
+                  "duration": 9,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/tests/flat.spec.js:4:57",
+                    "matcherResult": {
+                      "actual": 1,
+                      "expected": 2,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/workspace/tests/flat.spec.js",
+                      "column": 57,
+                      "line": 4
+                    },
+                    "snippet": "  2 | test('ordinary pass', () => expect(1).toBe(1));\n  3 | test('unexpected failure', () => expect(1).toBe(2));\n> 4 | test('expected failure', () => { test.fail(); expect(1).toBe(2); });\n    |                                                         ^\n  5 | test('unexpected pass', () => { test.fail(); expect(1).toBe(1); });\n  6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));\n  7 | test('unexpected pass then expected failure', ({}, info) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/tests/flat.spec.js",
+                        "column": 57,
+                        "line": 4
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  2 | test('ordinary pass', () => expect(1).toBe(1));\n  3 | test('unexpected failure', () => expect(1).toBe(2));\n> 4 | test('expected failure', () => { test.fail(); expect(1).toBe(2); });\n    |                                                         ^\n  5 | test('unexpected pass', () => { test.fail(); expect(1).toBe(1); });\n  6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));\n  7 | test('unexpected pass then expected failure', ({}, info) => {\n    at /workspace/tests/flat.spec.js:4:57"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T01:50:44.235Z",
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/workspace/tests/flat.spec.js",
+                    "column": 57,
+                    "line": 4
+                  }
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72ce12e54c7cb3bf27e0-3b3969b4e5e01ce12bdc",
+          "file": "flat.spec.js",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "unexpected pass",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "fail"
+                }
+              ],
+              "expectedStatus": "failed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "status": "passed",
+                  "duration": 18,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T01:50:44.250Z",
+                  "attachments": []
+                },
+                {
+                  "workerIndex": 9,
+                  "status": "passed",
+                  "duration": 6,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-12-27T01:50:44.878Z",
+                  "attachments": []
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "72ce12e54c7cb3bf27e0-2ac9c038fccf0d72f814",
+          "file": "flat.spec.js",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "retry then pass",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "status": "failed",
+                  "duration": 7,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at /workspace/tests/flat.spec.js:6:58",
+                    "matcherResult": {
+                      "actual": 0,
+                      "expected": 1,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/workspace/tests/flat.spec.js",
+                      "column": 58,
+                      "line": 6
+                    },
+                    "snippet": "  4 | test('expected failure', () => { test.fail(); expect(1).toBe(2); });\n  5 | test('unexpected pass', () => { test.fail(); expect(1).toBe(1); });\n> 6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));\n    |                                                          ^\n  7 | test('unexpected pass then expected failure', ({}, info) => {\n  8 |   test.fail(); expect(info.retry).toBe(0);\n  9 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/tests/flat.spec.js",
+                        "column": 58,
+                        "line": 6
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  4 | test('expected failure', () => { test.fail(); expect(1).toBe(2); });\n  5 | test('unexpected pass', () => { test.fail(); expect(1).toBe(1); });\n> 6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));\n    |                                                          ^\n  7 | test('unexpected pass then expected failure', ({}, info) => {\n  8 |   test.fail(); expect(info.retry).toBe(0);\n  9 | });\n    at /workspace/tests/flat.spec.js:6:58"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T01:50:45.441Z",
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/workspace/tests/flat.spec.js",
+                    "column": 58,
+                    "line": 6
+                  }
+                },
+                {
+                  "workerIndex": 13,
+                  "status": "passed",
+                  "duration": 4,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-12-27T01:50:45.941Z",
+                  "attachments": []
+                }
+              ],
+              "status": "flaky"
+            }
+          ],
+          "id": "72ce12e54c7cb3bf27e0-96c2b87803354fef4e20",
+          "file": "flat.spec.js",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "unexpected pass then expected failure",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "fail"
+                }
+              ],
+              "expectedStatus": "failed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "status": "passed",
+                  "duration": 1,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T01:50:45.951Z",
+                  "attachments": []
+                },
+                {
+                  "workerIndex": 15,
+                  "status": "failed",
+                  "duration": 6,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/tests/flat.spec.js:8:35",
+                    "matcherResult": {
+                      "actual": 1,
+                      "expected": 0,
+                      "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                      "name": "toBe",
+                      "pass": false
+                    },
+                    "location": {
+                      "file": "/workspace/tests/flat.spec.js",
+                      "column": 35,
+                      "line": 8
+                    },
+                    "snippet": "   6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));\n   7 | test('unexpected pass then expected failure', ({}, info) => {\n>  8 |   test.fail(); expect(info.retry).toBe(0);\n     |                                   ^\n   9 | });\n  10 | test.skip('skipped', () => {});\n  11 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/tests/flat.spec.js",
+                        "column": 35,
+                        "line": 8
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n   6 | test('retry then pass', ({}, info) => expect(info.retry).toBe(1));\n   7 | test('unexpected pass then expected failure', ({}, info) => {\n>  8 |   test.fail(); expect(info.retry).toBe(0);\n     |                                   ^\n   9 | });\n  10 | test.skip('skipped', () => {});\n  11 |\n    at /workspace/tests/flat.spec.js:8:35"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-12-27T01:50:46.360Z",
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "/workspace/tests/flat.spec.js",
+                    "column": 35,
+                    "line": 8
+                  }
+                }
+              ],
+              "status": "flaky"
+            }
+          ],
+          "id": "72ce12e54c7cb3bf27e0-9f713497117d0e39304c",
+          "file": "flat.spec.js",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "skipped",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip"
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T01:50:46.371Z",
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "72ce12e54c7cb3bf27e0-d7aa53f0d36694e2db44",
+          "file": "flat.spec.js",
+          "line": 10,
+          "column": 6
+        }
+      ]
+    },
+    {
+      "title": "nested.spec.js",
+      "file": "nested.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "outer",
+          "file": "nested.spec.js",
+          "line": 2,
+          "column": 6,
+          "specs": [],
+          "suites": [
+            {
+              "title": "inner",
+              "file": "nested.spec.js",
+              "line": 3,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "nested pass",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "status": "passed",
+                          "duration": 5,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-27T01:50:42.229Z",
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "fc1c4d6a598a3d21e320-7eb6ec93babefe005b93",
+                  "file": "nested.spec.js",
+                  "line": 4,
+                  "column": 5
+                },
+                {
+                  "title": "nested expected failure",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [
+                        {
+                          "type": "fail"
+                        }
+                      ],
+                      "expectedStatus": "failed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "status": "failed",
+                          "duration": 3,
+                          "error": {
+                            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/tests/nested.spec.js:5:68",
+                            "matcherResult": {
+                              "actual": 1,
+                              "expected": 2,
+                              "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                              "name": "toBe",
+                              "pass": false
+                            },
+                            "location": {
+                              "file": "/workspace/tests/nested.spec.js",
+                              "column": 68,
+                              "line": 5
+                            },
+                            "snippet": "  3 |   test.describe('inner', () => {\n  4 |     test('nested pass', () => expect(1).toBe(1));\n> 5 |     test('nested expected failure', () => { test.fail(); expect(1).toBe(2); });\n    |                                                                    ^\n  6 |   });\n  7 | });\n  8 |"
+                          },
+                          "errors": [
+                            {
+                              "location": {
+                                "file": "/workspace/tests/nested.spec.js",
+                                "column": 68,
+                                "line": 5
+                              },
+                              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  3 |   test.describe('inner', () => {\n  4 |     test('nested pass', () => expect(1).toBe(1));\n> 5 |     test('nested expected failure', () => { test.fail(); expect(1).toBe(2); });\n    |                                                                    ^\n  6 |   });\n  7 | });\n  8 |\n    at /workspace/tests/nested.spec.js:5:68"
+                            }
+                          ],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-27T01:50:42.240Z",
+                          "attachments": [],
+                          "errorLocation": {
+                            "file": "/workspace/tests/nested.spec.js",
+                            "column": 68,
+                            "line": 5
+                          }
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "fc1c4d6a598a3d21e320-5a702d5ee60caca247e1",
+                  "file": "nested.spec.js",
+                  "line": 5,
+                  "column": 5
+                },
+                {
+                  "title": "nested pass",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "firefox",
+                      "projectName": "firefox",
+                      "results": [
+                        {
+                          "workerIndex": 14,
+                          "status": "passed",
+                          "duration": 5,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-27T01:50:46.279Z",
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "fc1c4d6a598a3d21e320-12116fcb07cde972c056",
+                  "file": "nested.spec.js",
+                  "line": 4,
+                  "column": 5
+                },
+                {
+                  "title": "nested expected failure",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [
+                        {
+                          "type": "fail"
+                        }
+                      ],
+                      "expectedStatus": "failed",
+                      "projectId": "firefox",
+                      "projectName": "firefox",
+                      "results": [
+                        {
+                          "workerIndex": 14,
+                          "status": "failed",
+                          "duration": 3,
+                          "error": {
+                            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/tests/nested.spec.js:5:68",
+                            "matcherResult": {
+                              "actual": 1,
+                              "expected": 2,
+                              "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                              "name": "toBe",
+                              "pass": false
+                            },
+                            "location": {
+                              "file": "/workspace/tests/nested.spec.js",
+                              "column": 68,
+                              "line": 5
+                            },
+                            "snippet": "  3 |   test.describe('inner', () => {\n  4 |     test('nested pass', () => expect(1).toBe(1));\n> 5 |     test('nested expected failure', () => { test.fail(); expect(1).toBe(2); });\n    |                                                                    ^\n  6 |   });\n  7 | });\n  8 |"
+                          },
+                          "errors": [
+                            {
+                              "location": {
+                                "file": "/workspace/tests/nested.spec.js",
+                                "column": 68,
+                                "line": 5
+                              },
+                              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  3 |   test.describe('inner', () => {\n  4 |     test('nested pass', () => expect(1).toBe(1));\n> 5 |     test('nested expected failure', () => { test.fail(); expect(1).toBe(2); });\n    |                                                                    ^\n  6 |   });\n  7 | });\n  8 |\n    at /workspace/tests/nested.spec.js:5:68"
+                            }
+                          ],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-27T01:50:46.291Z",
+                          "attachments": [],
+                          "errorLocation": {
+                            "file": "/workspace/tests/nested.spec.js",
+                            "column": 68,
+                            "line": 5
+                          }
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "fc1c4d6a598a3d21e320-d8e521012af1312af2f3",
+                  "file": "nested.spec.js",
+                  "line": 5,
+                  "column": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-27T01:50:41.486Z",
+    "duration": 4897.77,
+    "expected": 8,
+    "skipped": 2,
+    "unexpected": 4,
+    "flaky": 4
+  }
+}

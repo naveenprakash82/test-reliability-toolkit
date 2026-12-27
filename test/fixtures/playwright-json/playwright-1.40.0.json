@@ -1,0 +1,1038 @@
+{
+  "config": {
+    "configFile": "/workspace/playwright.config.js",
+    "rootDir": "/workspace",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 15000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/workspace/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "id": "project-a",
+        "name": "project-a",
+        "testDir": "/workspace",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/workspace/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "id": "project-b",
+        "name": "project-b",
+        "testDir": "/workspace",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "version": "1.40.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "outcomes.spec.js",
+      "file": "outcomes.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "top-level pass",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "project-a",
+              "projectName": "project-a",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 28,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T01:47:41.973Z",
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "project-b",
+              "projectName": "project-b",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "status": "passed",
+                  "duration": 26,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T01:47:44.582Z",
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4242ee6f7d0cffcd6454-30ae0bbbcb493611c076",
+          "file": "outcomes.spec.js",
+          "line": 4,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "outcomes",
+          "file": "outcomes.spec.js",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "clean pass",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "project-a",
+                  "projectName": "project-a",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 10,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T01:47:42.003Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "project-b",
+                  "projectName": "project-b",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "status": "passed",
+                      "duration": 15,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T01:47:44.610Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4242ee6f7d0cffcd6454-36f297cbc9477a31f87b",
+              "file": "outcomes.spec.js",
+              "line": 7,
+              "column": 3
+            },
+            {
+              "title": "recovered pass",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "project-a",
+                  "projectName": "project-a",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "failed",
+                      "duration": 14,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at /workspace/outcomes.spec.js:10:28",
+                        "location": {
+                          "file": "/workspace/outcomes.spec.js",
+                          "column": 28,
+                          "line": 10
+                        },
+                        "snippet": "   8 |\n   9 |   test('recovered pass', async ({}, testInfo) => {\n> 10 |     expect(testInfo.retry).toBe(1);\n     |                            ^\n  11 |   });\n  12 |\n  13 |   test('exhausted failure', async () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/outcomes.spec.js",
+                            "column": 28,
+                            "line": 10
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n   8 |\n   9 |   test('recovered pass', async ({}, testInfo) => {\n> 10 |     expect(testInfo.retry).toBe(1);\n     |                            ^\n  11 |   });\n  12 |\n  13 |   test('exhausted failure', async () => {\n\n    at /workspace/outcomes.spec.js:10:28"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T01:47:42.015Z",
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/workspace/outcomes.spec.js",
+                        "column": 28,
+                        "line": 10
+                      }
+                    },
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 31,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-27T01:47:42.273Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "flaky"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "project-b",
+                  "projectName": "project-b",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "status": "failed",
+                      "duration": 13,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at /workspace/outcomes.spec.js:10:28",
+                        "location": {
+                          "file": "/workspace/outcomes.spec.js",
+                          "column": 28,
+                          "line": 10
+                        },
+                        "snippet": "   8 |\n   9 |   test('recovered pass', async ({}, testInfo) => {\n> 10 |     expect(testInfo.retry).toBe(1);\n     |                            ^\n  11 |   });\n  12 |\n  13 |   test('exhausted failure', async () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/outcomes.spec.js",
+                            "column": 28,
+                            "line": 10
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n   8 |\n   9 |   test('recovered pass', async ({}, testInfo) => {\n> 10 |     expect(testInfo.retry).toBe(1);\n     |                            ^\n  11 |   });\n  12 |\n  13 |   test('exhausted failure', async () => {\n\n    at /workspace/outcomes.spec.js:10:28"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T01:47:44.626Z",
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/workspace/outcomes.spec.js",
+                        "column": 28,
+                        "line": 10
+                      }
+                    },
+                    {
+                      "workerIndex": 10,
+                      "status": "passed",
+                      "duration": 30,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-27T01:47:44.889Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "flaky"
+                }
+              ],
+              "id": "4242ee6f7d0cffcd6454-ec04d481274980e41798",
+              "file": "outcomes.spec.js",
+              "line": 9,
+              "column": 3
+            },
+            {
+              "title": "exhausted failure",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "project-a",
+                  "projectName": "project-a",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "failed",
+                      "duration": 15,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/outcomes.spec.js:14:15",
+                        "location": {
+                          "file": "/workspace/outcomes.spec.js",
+                          "column": 15,
+                          "line": 14
+                        },
+                        "snippet": "  12 |\n  13 |   test('exhausted failure', async () => {\n> 14 |     expect(1).toBe(2);\n     |               ^\n  15 |   });\n  16 |\n  17 |   test('timeout', async () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/outcomes.spec.js",
+                            "column": 15,
+                            "line": 14
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  12 |\n  13 |   test('exhausted failure', async () => {\n> 14 |     expect(1).toBe(2);\n     |               ^\n  15 |   });\n  16 |\n  17 |   test('timeout', async () => {\n\n    at /workspace/outcomes.spec.js:14:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T01:47:42.307Z",
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/workspace/outcomes.spec.js",
+                        "column": 15,
+                        "line": 14
+                      }
+                    },
+                    {
+                      "workerIndex": 2,
+                      "status": "failed",
+                      "duration": 35,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/outcomes.spec.js:14:15",
+                        "location": {
+                          "file": "/workspace/outcomes.spec.js",
+                          "column": 15,
+                          "line": 14
+                        },
+                        "snippet": "  12 |\n  13 |   test('exhausted failure', async () => {\n> 14 |     expect(1).toBe(2);\n     |               ^\n  15 |   });\n  16 |\n  17 |   test('timeout', async () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/outcomes.spec.js",
+                            "column": 15,
+                            "line": 14
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  12 |\n  13 |   test('exhausted failure', async () => {\n> 14 |     expect(1).toBe(2);\n     |               ^\n  15 |   });\n  16 |\n  17 |   test('timeout', async () => {\n\n    at /workspace/outcomes.spec.js:14:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-27T01:47:42.567Z",
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/workspace/outcomes.spec.js",
+                        "column": 15,
+                        "line": 14
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "project-b",
+                  "projectName": "project-b",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "status": "failed",
+                      "duration": 16,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/outcomes.spec.js:14:15",
+                        "location": {
+                          "file": "/workspace/outcomes.spec.js",
+                          "column": 15,
+                          "line": 14
+                        },
+                        "snippet": "  12 |\n  13 |   test('exhausted failure', async () => {\n> 14 |     expect(1).toBe(2);\n     |               ^\n  15 |   });\n  16 |\n  17 |   test('timeout', async () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/outcomes.spec.js",
+                            "column": 15,
+                            "line": 14
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  12 |\n  13 |   test('exhausted failure', async () => {\n> 14 |     expect(1).toBe(2);\n     |               ^\n  15 |   });\n  16 |\n  17 |   test('timeout', async () => {\n\n    at /workspace/outcomes.spec.js:14:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T01:47:44.921Z",
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/workspace/outcomes.spec.js",
+                        "column": 15,
+                        "line": 14
+                      }
+                    },
+                    {
+                      "workerIndex": 11,
+                      "status": "failed",
+                      "duration": 33,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/outcomes.spec.js:14:15",
+                        "location": {
+                          "file": "/workspace/outcomes.spec.js",
+                          "column": 15,
+                          "line": 14
+                        },
+                        "snippet": "  12 |\n  13 |   test('exhausted failure', async () => {\n> 14 |     expect(1).toBe(2);\n     |               ^\n  15 |   });\n  16 |\n  17 |   test('timeout', async () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/outcomes.spec.js",
+                            "column": 15,
+                            "line": 14
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  12 |\n  13 |   test('exhausted failure', async () => {\n> 14 |     expect(1).toBe(2);\n     |               ^\n  15 |   });\n  16 |\n  17 |   test('timeout', async () => {\n\n    at /workspace/outcomes.spec.js:14:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-27T01:47:45.190Z",
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/workspace/outcomes.spec.js",
+                        "column": 15,
+                        "line": 14
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4242ee6f7d0cffcd6454-36699d00abb412fe43ab",
+              "file": "outcomes.spec.js",
+              "line": 13,
+              "column": 3
+            },
+            {
+              "title": "timeout",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 50,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "project-a",
+                  "projectName": "project-a",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "status": "timedOut",
+                      "duration": 49,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 50ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 50ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T01:47:42.856Z",
+                      "attachments": []
+                    },
+                    {
+                      "workerIndex": 4,
+                      "status": "timedOut",
+                      "duration": 50,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 50ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 50ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-27T01:47:43.143Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 50,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "project-b",
+                  "projectName": "project-b",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "status": "timedOut",
+                      "duration": 49,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 50ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 50ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T01:47:45.478Z",
+                      "attachments": []
+                    },
+                    {
+                      "workerIndex": 13,
+                      "status": "timedOut",
+                      "duration": 48,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 50ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 50ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-27T01:47:45.777Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4242ee6f7d0cffcd6454-f831475d635800270c1e",
+              "file": "outcomes.spec.js",
+              "line": 17,
+              "column": 3
+            },
+            {
+              "title": "skipped",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip"
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "project-a",
+                  "projectName": "project-a",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T01:47:43.438Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip"
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "project-b",
+                  "projectName": "project-b",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T01:47:46.084Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4242ee6f7d0cffcd6454-bd384adf797ed3a58d56",
+              "file": "outcomes.spec.js",
+              "line": 22,
+              "column": 8
+            },
+            {
+              "title": "expected failure",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "fail"
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "project-a",
+                  "projectName": "project-a",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "status": "failed",
+                      "duration": 35,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/outcomes.spec.js:26:15",
+                        "location": {
+                          "file": "/workspace/outcomes.spec.js",
+                          "column": 15,
+                          "line": 26
+                        },
+                        "snippet": "  24 |   test('expected failure', async () => {\n  25 |     test.fail();\n> 26 |     expect(1).toBe(2);\n     |               ^\n  27 |   });\n  28 |\n  29 |   test('unexpected pass', async () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/outcomes.spec.js",
+                            "column": 15,
+                            "line": 26
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  24 |   test('expected failure', async () => {\n  25 |     test.fail();\n> 26 |     expect(1).toBe(2);\n     |               ^\n  27 |   });\n  28 |\n  29 |   test('unexpected pass', async () => {\n\n    at /workspace/outcomes.spec.js:26:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T01:47:43.438Z",
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/workspace/outcomes.spec.js",
+                        "column": 15,
+                        "line": 26
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "fail"
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "project-b",
+                  "projectName": "project-b",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "status": "failed",
+                      "duration": 26,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/outcomes.spec.js:26:15",
+                        "location": {
+                          "file": "/workspace/outcomes.spec.js",
+                          "column": 15,
+                          "line": 26
+                        },
+                        "snippet": "  24 |   test('expected failure', async () => {\n  25 |     test.fail();\n> 26 |     expect(1).toBe(2);\n     |               ^\n  27 |   });\n  28 |\n  29 |   test('unexpected pass', async () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/outcomes.spec.js",
+                            "column": 15,
+                            "line": 26
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  24 |   test('expected failure', async () => {\n  25 |     test.fail();\n> 26 |     expect(1).toBe(2);\n     |               ^\n  27 |   });\n  28 |\n  29 |   test('unexpected pass', async () => {\n\n    at /workspace/outcomes.spec.js:26:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T01:47:46.085Z",
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/workspace/outcomes.spec.js",
+                        "column": 15,
+                        "line": 26
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4242ee6f7d0cffcd6454-1abde243b06c8968b3ba",
+              "file": "outcomes.spec.js",
+              "line": 24,
+              "column": 3
+            },
+            {
+              "title": "unexpected pass",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "fail"
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "project-a",
+                  "projectName": "project-a",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "status": "passed",
+                      "duration": 13,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T01:47:43.475Z",
+                      "attachments": []
+                    },
+                    {
+                      "workerIndex": 6,
+                      "status": "passed",
+                      "duration": 25,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-27T01:47:43.721Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "fail"
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "project-b",
+                  "projectName": "project-b",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "status": "passed",
+                      "duration": 12,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T01:47:46.113Z",
+                      "attachments": []
+                    },
+                    {
+                      "workerIndex": 15,
+                      "status": "passed",
+                      "duration": 27,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-27T01:47:46.369Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4242ee6f7d0cffcd6454-f1efff5746c4de66e84a",
+              "file": "outcomes.spec.js",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "recovered expected failure",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "fail"
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "project-a",
+                  "projectName": "project-a",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "status": "passed",
+                      "duration": 31,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T01:47:43.998Z",
+                      "attachments": []
+                    },
+                    {
+                      "workerIndex": 8,
+                      "status": "failed",
+                      "duration": 32,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/outcomes.spec.js:35:41",
+                        "location": {
+                          "file": "/workspace/outcomes.spec.js",
+                          "column": 41,
+                          "line": 35
+                        },
+                        "snippet": "  33 |   test('recovered expected failure', async ({}, testInfo) => {\n  34 |     test.fail();\n> 35 |     if (testInfo.retry === 1) expect(1).toBe(2);\n     |                                         ^\n  36 |   });\n  37 | });\n  38 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/outcomes.spec.js",
+                            "column": 41,
+                            "line": 35
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  33 |   test('recovered expected failure', async ({}, testInfo) => {\n  34 |     test.fail();\n> 35 |     if (testInfo.retry === 1) expect(1).toBe(2);\n     |                                         ^\n  36 |   });\n  37 | });\n  38 |\n\n    at /workspace/outcomes.spec.js:35:41"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-27T01:47:44.286Z",
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/workspace/outcomes.spec.js",
+                        "column": 41,
+                        "line": 35
+                      }
+                    }
+                  ],
+                  "status": "flaky"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "fail"
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "project-b",
+                  "projectName": "project-b",
+                  "results": [
+                    {
+                      "workerIndex": 16,
+                      "status": "passed",
+                      "duration": 29,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-27T01:47:46.644Z",
+                      "attachments": []
+                    },
+                    {
+                      "workerIndex": 17,
+                      "status": "failed",
+                      "duration": 23,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/outcomes.spec.js:35:41",
+                        "location": {
+                          "file": "/workspace/outcomes.spec.js",
+                          "column": 41,
+                          "line": 35
+                        },
+                        "snippet": "  33 |   test('recovered expected failure', async ({}, testInfo) => {\n  34 |     test.fail();\n> 35 |     if (testInfo.retry === 1) expect(1).toBe(2);\n     |                                         ^\n  36 |   });\n  37 | });\n  38 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/outcomes.spec.js",
+                            "column": 41,
+                            "line": 35
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  33 |   test('recovered expected failure', async ({}, testInfo) => {\n  34 |     test.fail();\n> 35 |     if (testInfo.retry === 1) expect(1).toBe(2);\n     |                                         ^\n  36 |   });\n  37 | });\n  38 |\n\n    at /workspace/outcomes.spec.js:35:41"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-27T01:47:46.928Z",
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/workspace/outcomes.spec.js",
+                        "column": 41,
+                        "line": 35
+                      }
+                    }
+                  ],
+                  "status": "flaky"
+                }
+              ],
+              "id": "4242ee6f7d0cffcd6454-01253e8537e993845970",
+              "file": "outcomes.spec.js",
+              "line": 33,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "top-level.spec.js",
+      "file": "top-level.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "one passing test",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "project-a",
+              "projectName": "project-a",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "status": "passed",
+                  "duration": 5,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T01:47:44.329Z",
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "project-b",
+              "projectName": "project-b",
+              "results": [
+                {
+                  "workerIndex": 17,
+                  "status": "passed",
+                  "duration": 6,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T01:47:46.958Z",
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a6ad24c02e1bad920828-090dee9c2b5da60c245f",
+          "file": "top-level.spec.js",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-27T01:47:41.691Z",
+    "duration": 5281.106000000001,
+    "expected": 8,
+    "skipped": 2,
+    "unexpected": 6,
+    "flaky": 4
+  }
+}

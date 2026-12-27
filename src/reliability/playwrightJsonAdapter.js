@@ -1,8 +1,17 @@
 const { validateId, composeTestId } = require('./identity');
+
+const ATTEMPT_STATUSES = ['passed', 'failed', 'timedOut', 'interrupted', 'skipped'];
+
+function attemptOutcome(status, expected) {
+  if (status === 'skipped' || status === 'interrupted') return 'skipped';
+  return status === expected ? 'passed' : 'failed';
+}
+
 /**
  * Convert Playwright's built-in JSON reporter output to analyzeRuns records.
- * The final attempt determines the outcome. Retry attempts remain within
- * one execution, with explicit metadata for failed-then-passed tests.
+ * The final completed attempt, compared with the test's expected status,
+ * determines the outcome. Retry attempts remain within one execution, with explicit metadata
+ * for tests that recovered.
  */
 function playwrightJsonToRecords(report, runId) {
   validateId(runId, 'runId');
@@ -12,13 +21,15 @@ function playwrightJsonToRecords(report, runId) {
 
   function visit(suite, titles = []) {
     if (!suite || typeof suite !== 'object' || Array.isArray(suite)) throw new TypeError('Invalid suite');
-    if (!Array.isArray(suite.specs) || !Array.isArray(suite.suites)) {
-      throw new TypeError('Each suite needs specs and suites arrays');
+    // Playwright omits "suites" when a suite contains no nested describe blocks.
+    const { specs, suites = [] } = suite;
+    if (!Array.isArray(specs) || !Array.isArray(suites)) {
+      throw new TypeError('Each suite needs a specs array; specs and suites must be arrays');
     }
     if (suite.title !== undefined && typeof suite.title !== 'string') throw new TypeError('Invalid suite title');
     if (suite.file !== undefined && typeof suite.file !== 'string') throw new TypeError('Invalid suite file');
     const nextTitles = suite.title ? [...titles, suite.title] : titles;
-    for (const spec of suite.specs) {
+    for (const spec of specs) {
       if (!spec || typeof spec.title !== 'string' || !spec.title.trim() || !Array.isArray(spec.tests)) {
         throw new TypeError('Each spec needs a title and tests array');
       }
@@ -30,21 +41,27 @@ function playwrightJsonToRecords(report, runId) {
         const id = composeTestId([spec.file || suite.file || '', ...nextTitles, spec.title, test.projectName]);
         if (seen.has(id)) throw new Error('Duplicate test identifier in report: ' + id);
         seen.add(id);
+        // test.fail() makes "failed" the expected status. Older hand-written
+        // reports may omit the field, which means an ordinary passing test.
+        const expected = test.expectedStatus === undefined ? 'passed' : test.expectedStatus;
+        if (!ATTEMPT_STATUSES.includes(expected)) {
+          throw new TypeError('Unsupported Playwright expected status: ' + String(expected));
+        }
         for (const attempt of test.results) {
-          if (!attempt || !['passed', 'failed', 'timedOut', 'interrupted', 'skipped'].includes(attempt.status)) {
+          if (!attempt || !ATTEMPT_STATUSES.includes(attempt.status)) {
             throw new TypeError('Unsupported Playwright attempt status: ' + String(attempt?.status));
           }
         }
-        const final = test.results.at(-1);
-        const status = final ? final.status : test.status;
-        const outcome = status === 'passed' ? 'passed'
-          : ['failed', 'timedOut', 'interrupted'].includes(status) ? 'failed'
-          : status === 'skipped' ? 'skipped' : null;
-        if (!outcome) throw new TypeError('Unsupported Playwright status: ' + String(status));
-        const failedAttempt = test.results.some(attempt => ['failed', 'timedOut', 'interrupted'].includes(attempt.status));
-        const flaky = outcome === 'passed' && failedAttempt;
+        // A canceled/never-started retry must not erase a completed failure.
+        // Playwright considers interrupted-only executions skipped, not failed.
+        const final = test.results.findLast(attempt => attemptOutcome(attempt.status, expected) !== 'skipped');
+        const outcome = final ? attemptOutcome(final.status, expected)
+          : test.results.length > 0 || test.status === 'skipped' ? 'skipped' : null;
+        if (!outcome) throw new TypeError('Unsupported Playwright status: ' + String(test.status));
+        const flaky = outcome === 'passed' &&
+          test.results.some(attempt => attemptOutcome(attempt.status, expected) === 'failed');
         if (test.status === 'flaky' && !flaky) {
-          throw new TypeError('Playwright flaky status requires a failed attempt followed by a pass');
+          throw new TypeError('Playwright flaky status requires an unexpected attempt followed by an expected one');
         }
         const record = { testId: id, runId, outcome, attemptCount: test.results.length, retryCount: Math.max(0, test.results.length - 1), flaky };
         if (outcome !== 'skipped' && final && final.duration != null) {
@@ -54,7 +71,7 @@ function playwrightJsonToRecords(report, runId) {
         records.push(record);
       }
     }
-    for (const child of suite.suites) visit(child, nextTitles);
+    for (const child of suites) visit(child, nextTitles);
   }
   for (const suite of report.suites) visit(suite);
   return records;
