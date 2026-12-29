@@ -8,7 +8,10 @@ rm -f reliability-report/results.json reliability-report/provenance.json
 
 # The report is useful even when an assertion fails.
 status=0
-PLAYWRIGHT_JSON_OUTPUT_FILE=reliability-report/results.json npm exec --offline -- playwright test --reporter=json || status=$?
+# Older Playwright releases use OUTPUT_NAME instead of OUTPUT_FILE.
+PLAYWRIGHT_JSON_OUTPUT_FILE=reliability-report/results.json \
+PLAYWRIGHT_JSON_OUTPUT_NAME=reliability-report/results.json \
+  npm exec --offline -- playwright test --reporter=json || status=$?
 
 if [[ -s reliability-report/results.json ]]; then
   REPORT_EXIT_CODE="$status" node <<'NODE'
