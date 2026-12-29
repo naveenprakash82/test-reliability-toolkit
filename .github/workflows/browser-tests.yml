@@ -54,6 +54,8 @@ jobs:
         run: npm run test:browser
         env:
           CI: 'true'
+      - name: Rehearse CI report collection
+        run: bash scripts/rehearseCiReport.sh
       - name: Audit optional demo dependencies
         if: always()
         run: npm audit --prefix demo/browser --audit-level=high

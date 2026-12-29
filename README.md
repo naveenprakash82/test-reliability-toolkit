@@ -1,16 +1,12 @@
 # Test Reliability Analysis Toolkit
 
-Turn CI test reports into a history of passes, failures, skips and retries. Use that history to decide which tests to investigate, especially after a component changes.
+A local CLI for investigating inconsistent test results in CI. Compare repeated test runs, retain retry evidence, and prioritize investigation using the components that changed.
 
-## Research behind this toolkit
-
-A green CI run can hide a failed attempt, and multiple unstable tests may share a dependency. Naveen Prakash's [IEEE research on predictive flakiness mitigation](https://ieeexplore.ieee.org/abstract/document/11735484/) addresses runtime evidence and dependency mapping. The current toolkit implements a narrower descriptive analysis and explicit dependency-based ranking, not the predictive model described in the research.
-
-See [research references and scope](docs/RESEARCH.md) for the connection to the IEEE work, published technical articles and the future direction of LLM-assisted diagnosis.
+**Use it when:** builds are green after retries, tests fail inconsistently across runs, or you need to decide where to investigate after a code change. The toolkit does not run tests, predict failures or automatically diagnose root causes.
 
 ## Try it in five minutes
 
-You'll need Node.js 22.19 or later and npm. No browser, emulator or CI account is needed.
+Requires Node.js 22.19 or later and npm. No browser, emulator or CI account is needed.
 
 ```sh
 git clone https://github.com/naveenprakash82/test-reliability-toolkit.git
@@ -19,13 +15,7 @@ npm ci
 node bin/test-reliability-toolkit.js analyze:batch junit maestro-pass test/fixtures/maestro-android/pass.xml maestro-fail test/fixtures/maestro-android/fail.xml
 ```
 
-The input is two actual Maestro JUnit reports from [an Android API 34 emulator run](https://github.com/naveenprakash82/test-reliability-toolkit/actions/runs/50358998397), with one successful flow and one deliberately failing flow. Both contain the same testcase identity. The second report includes this failure element:
-
-```xml
-<failure>Assertion is false: "MAESTRO_CONTROLLED_FAILURE_63991" is visible</failure>
-```
-
-Output excerpt (from the CLI's [full JSON](test/fixtures/maestro-android/expected-batch.json)):
+These are real Maestro JUnit reports from a [controlled Android API 34 emulator run](https://github.com/naveenprakash82/test-reliability-toolkit/actions/runs/50358998397), with one successful flow and one deliberately failing flow. The same test appears in both reports. The CLI returns:
 
 ```json
 {
@@ -40,27 +30,34 @@ Output excerpt (from the CLI's [full JSON](test/fixtures/maestro-android/expecte
 }
 ```
 
-The CLI found different outcomes for the same test. It does not know why the flow failed, and two executions are not enough to infer a future failure rate.
+Excerpt from the [full result](test/fixtures/maestro-android/expected-batch.json). Two observations establish mixed outcomes, not why the flow failed or what will happen next.
 
-## What it supports
+## Investigate a changed component
 
-- Import [Jest JSON](docs/jest-json-adapter.md), [Playwright JSON](docs/playwright-json-adapter.md) and selected [JUnit XML](docs/junit-xml-adapter.md), including [Maestro](docs/maestro-junit.md).
-- Compare [multiple runs](docs/batch-analysis.md) or load a [report manifest](docs/ci-report-manifest.md). Tests missing from a run are distinguished from skipped tests.
-- Rank tests for investigation based on run history and explicit [component dependencies](docs/dependency-prioritization.md).
+Use a synthetic example with checkout failing twice and login failing once across three runs:
 
-For CLI commands and installation from a local npm tarball, see the [getting started guide](docs/GETTING_STARTED.md). The package is not yet published to npm.
+```sh
+node bin/test-reliability-toolkit.js compare:priorities examples/ranking-demo-runs.json examples/sample-dependencies.json examples/sample-changed-components.json
+```
 
-## Design
+| Test | Observed failure rate | Failure-rate rank | Dependency-aware rank |
+|---|---:|---:|---:|
+| Checkout | 2/3 | 1 | 2 |
+| Login | 1/3 | 2 | 1 |
 
-Report adapters convert runner-specific inputs into a common test/run record. The analyzer works on those records rather than on a particular framework. A separate ranking step uses explicitly supplied component mappings.
+Checkout has the higher failure rate, but the example maps login to the changed authentication component, so the heuristic puts login first. See the [before-and-after comparison](docs/BASELINE_COMPARISON.md) for the scores and the commands without the change. This is an investigation ordering, not evidence of predictive accuracy or permission to skip tests.
 
-Read the [architecture notes](docs/ARCHITECTURE.md) for the identity, validation, retry and scoring decisions. The current ranking is a heuristic; it is not a trained prediction model. See the [public dataset evaluation](https://github.com/naveenprakash82/test-reliability-toolkit/tree/main/evaluation) and [scope and data safety](docs/LIMITATIONS.md).
+## Use your own reports
 
-## Try it on your own reports
+- [Jest JSON](docs/jest-json-adapter.md), [Playwright JSON](docs/playwright-json-adapter.md), and [JUnit XML](docs/junit-xml-adapter.md) (including [Maestro](docs/maestro-junit.md)).
+- [Collect reports from CI](docs/ci-report-manifest.md) and analyze them with a manifest. The example GitHub Actions workflow preserves native reports from failed test runs and records their provenance.
+- [Install the local tarball](docs/GETTING_STARTED.md), run the CLI in your own project and follow the [evaluation checklist](docs/EXTERNAL_EVALUATOR_CHECKLIST.md). The npm package is not yet published.
 
-Follow the [evaluation checklist](docs/EXTERNAL_EVALUATOR_CHECKLIST.md). Feedback on importer failures, output usefulness and integration friction is welcome. Please share a minimal non-confidential reproduction using the [feedback issue template](https://github.com/naveenprakash82/test-reliability-toolkit/issues/new?template=pilot-feedback.md).
+## Research and design
 
-## Development
+Naveen Prakash's [IEEE research on predictive flakiness mitigation](https://ieeexplore.ieee.org/abstract/document/11735484/) considers runtime evidence and dependency mapping. The current implementation is narrower: report adapters produce a common test/run record, the analyzer summarizes observed results, and the ranking uses explicitly supplied component mappings. See [research references](docs/RESEARCH.md), [architecture and design decisions](docs/ARCHITECTURE.md), the [public dataset evaluation](https://github.com/naveenprakash82/test-reliability-toolkit/tree/main/evaluation), and [scope and data safety](docs/LIMITATIONS.md).
+
+## Contribute
 
 ```sh
 npm run check

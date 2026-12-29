@@ -16,6 +16,8 @@ Inputs are three JSON files:
 
 The example data and component names are synthetic. All dependencies are declared by hand. The utility does not inspect source code or infer dependency relationships.
 
+For a worked example where the changed component reverses the failure-rate order, see the [baseline comparison](BASELINE_COMPARISON.md).
+
 ## What the score means
 
 The `priorityScore` adds four deliberately simple signals:

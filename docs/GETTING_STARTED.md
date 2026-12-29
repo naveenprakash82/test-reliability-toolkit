@@ -36,11 +36,11 @@ node bin/test-reliability-toolkit.js junit:convert ci-001 examples/sample-junit-
 node bin/test-reliability-toolkit.js analyze:batch jest ci-001 examples/sample-jest-results.json ci-002 examples/sample-jest-results-run2.json
 node bin/test-reliability-toolkit.js analyze:manifest examples/junit-report-manifest.json
 node bin/test-reliability-toolkit.js prioritize examples/sample-runs.json examples/sample-dependencies.json examples/sample-changed-components.json
-node bin/test-reliability-toolkit.js compare:priorities examples/sample-runs.json examples/sample-dependencies.json examples/sample-changed-components.json
+node bin/test-reliability-toolkit.js compare:priorities examples/ranking-demo-runs.json examples/sample-dependencies.json examples/sample-changed-components.json
 ```
 
 The CLI writes JSON to stdout and warnings or errors to stderr. Assign a separate run ID to every actual execution. The examples other than the labeled reporter fixtures are synthetic.
 
-Read [example results](EXAMPLE_OUTPUT.md), the [report format guides](junit-xml-adapter.md), or the [architecture notes](ARCHITECTURE.md) as needed.
+Try the [ranking comparison](BASELINE_COMPARISON.md) with and without the changed component. Read [example results](EXAMPLE_OUTPUT.md), the [report format guides](junit-xml-adapter.md), or the [architecture notes](ARCHITECTURE.md) as needed.
 
 For a first evaluation or troubleshooting report, use the [evaluation checklist](EXTERNAL_EVALUATOR_CHECKLIST.md) and [data safety guidance](LIMITATIONS.md).

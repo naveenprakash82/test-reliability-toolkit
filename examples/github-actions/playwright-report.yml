@@ -1,0 +1,34 @@
+# Copy to .github/workflows/playwright-report.yml in your Playwright project.
+name: Playwright report history
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  playwright:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm exec -- playwright install --with-deps chromium
+      - name: Run tests and write native report
+        id: tests
+        run: bash scripts/run-playwright-report.sh
+      - name: Retain report and producer provenance
+        if: ${{ !cancelled() && (steps.tests.outcome == 'success' || steps.tests.outcome == 'failure') && hashFiles('reliability-report/results.json') != '' && hashFiles('reliability-report/provenance.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
+          path: |
+            reliability-report/results.json
+            reliability-report/provenance.json
+          if-no-files-found: error
+          retention-days: 14
