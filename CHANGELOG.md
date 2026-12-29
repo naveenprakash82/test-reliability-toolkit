@@ -4,6 +4,8 @@
 
 - Added local JUnit XML conversion, batch and manifest analysis, separate missing-run coverage, and report size limits.
 - Verified controlled Maestro Android API 34 / 2.14.0 JUnit reports; verified native Jest 30.4.2 and Surefire 3.5.6 retry fixtures. Inconsistent Surefire 3.5.4 suite totals are rejected.
+- Fixed Playwright JSON import when leaf suites omit `suites`. Verified Playwright 1.40.0, 1.50.0 and 1.66.1 reports and the browser demo.
+- Playwright outcomes now respect `expectedStatus`: an expected failure is a pass, and an unexpected pass is a failure. Serial reruns with mixed completed outcomes retain flaky-pass evidence. Skipped retries preserve earlier completed passes or failures, and canceled retries do not erase completed failures; runs without completed attempts are skipped.
 - Added an installable local tarball CLI and package smoke check. The npm package remains private/unpublished; the optional browser demo has its own dependency lockfile.
 - Preserve exact test and run IDs; previous batch/JUnit trimming is removed. Ambiguous composite reporter identities fail with the exact components and report/run context rather than collapse.
 - Added Windows CI, identity/dependency compatibility checks and reproducible pack and onboarding smoke tests.
