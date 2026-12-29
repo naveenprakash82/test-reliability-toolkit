@@ -172,3 +172,35 @@ test('interruption or an unexpected skip cannot justify a contradictory flaky st
     assert.throws(() => playwrightJsonToRecords(report, 'r'), /flaky status/);
   }
 });
+
+for (const version of ['1.40.0', '1.50.0', '1.66.1']) {
+  test('native Playwright ' + version + ' pass followed by expected skip retains the pass', () => {
+    const file = path.resolve(__dirname, '../fixtures/playwright-json/pass-skip-' + version + '.json');
+    const report = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const serial = report.suites[0].suites[0].specs[0].tests[0];
+    assert.equal(serial.expectedStatus, 'skipped');
+    assert.equal(serial.status, 'flaky');
+    assert.deepEqual(serial.results.map(attempt => attempt.status), ['passed', 'skipped']);
+    const rows = playwrightJsonToRecords(report, 'pass-skip');
+    const earlierId = 'pass-skip.spec.js :: pass-skip.spec.js :: serial group :: earlier test skips on retry :: project-a';
+    const earlier = rows.find(row => row.testId === earlierId);
+    assert.equal(rows.length, 2);
+    assert.deepEqual([earlier.outcome, earlier.flaky, earlier.attemptCount, earlier.retryCount, earlier.durationMs],
+      ['passed', false, 2, 1, serial.results[0].duration]);
+    assert.equal(rows.find(row => row.testId.endsWith(' :: later test :: project-a')).outcome, 'failed');
+    const { analyzeRuns } = require('../../src/reliability/analyzeRuns');
+    const summary = analyzeRuns(rows).find(row => row.testId === earlierId);
+    assert.deepEqual([summary.executed, summary.failed, summary.failureRate, summary.flakyPasses], [1, 0, 0, 0]);
+    const cli = path.resolve(__dirname, '../../bin/test-reliability-toolkit.js');
+    assert.deepEqual(JSON.parse(execFileSync(process.execPath, [cli, 'playwright:convert', 'pass-skip', file])), rows);
+    const batch = JSON.parse(execFileSync(process.execPath, [cli, 'analyze:batch', 'playwright', 'pass-skip', file]));
+    assert.equal(batch.find(row => row.testId === earlierId).failureRate, 0);
+  });
+}
+
+test('expected skip alone cannot justify contradictory flaky status', () => {
+  const report = { suites: [{ title: 'a.spec.js', specs: [{ title: 't', tests: [
+    { projectName: '', expectedStatus: 'skipped', status: 'flaky', results: [{ status: 'skipped' }] }
+  ] }] }] };
+  assert.throws(() => playwrightJsonToRecords(report, 'r'), /flaky status/);
+});

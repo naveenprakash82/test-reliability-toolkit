@@ -1,0 +1,231 @@
+{
+  "config": {
+    "configFile": "/workspace/playwright.config.js",
+    "rootDir": "/workspace",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 15000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/workspace/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {},
+        "id": "project-a",
+        "name": "project-a",
+        "testDir": "/workspace",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.50.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "pass-skip.spec.js",
+      "file": "pass-skip.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "serial group",
+          "file": "pass-skip.spec.js",
+          "line": 3,
+          "column": 15,
+          "specs": [
+            {
+              "title": "earlier test skips on retry",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "controlled skipped retry"
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "project-a",
+                  "projectName": "project-a",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 39,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T04:05:49.568Z",
+                      "attachments": []
+                    },
+                    {
+                      "workerIndex": 1,
+                      "status": "skipped",
+                      "duration": 22,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-29T04:05:51.733Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "flaky"
+                }
+              ],
+              "id": "ca4ccfb1be76b96a41b7-accf5af3d6436df5f7c2",
+              "file": "pass-skip.spec.js",
+              "line": 4,
+              "column": 3
+            },
+            {
+              "title": "later test",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "project-a",
+                  "projectName": "project-a",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "failed",
+                      "duration": 26,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/pass-skip.spec.js:8:38",
+                        "matcherResult": {
+                          "actual": 1,
+                          "expected": 2,
+                          "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                          "name": "toBe",
+                          "pass": false
+                        },
+                        "location": {
+                          "file": "/workspace/pass-skip.spec.js",
+                          "column": 38,
+                          "line": 8
+                        },
+                        "snippet": "   6 |     expect(1).toBe(1);\n   7 |   });\n>  8 |   test('later test', () => expect(1).toBe(2));\n     |                                      ^\n   9 | });\n  10 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/pass-skip.spec.js",
+                            "column": 38,
+                            "line": 8
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n   6 |     expect(1).toBe(1);\n   7 |   });\n>  8 |   test('later test', () => expect(1).toBe(2));\n     |                                      ^\n   9 | });\n  10 |\n    at /workspace/pass-skip.spec.js:8:38"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T04:05:49.650Z",
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/workspace/pass-skip.spec.js",
+                        "column": 38,
+                        "line": 8
+                      }
+                    },
+                    {
+                      "workerIndex": 1,
+                      "status": "failed",
+                      "duration": 21,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /workspace/pass-skip.spec.js:8:38",
+                        "matcherResult": {
+                          "actual": 1,
+                          "expected": 2,
+                          "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                          "name": "toBe",
+                          "pass": false
+                        },
+                        "location": {
+                          "file": "/workspace/pass-skip.spec.js",
+                          "column": 38,
+                          "line": 8
+                        },
+                        "snippet": "   6 |     expect(1).toBe(1);\n   7 |   });\n>  8 |   test('later test', () => expect(1).toBe(2));\n     |                                      ^\n   9 | });\n  10 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/pass-skip.spec.js",
+                            "column": 38,
+                            "line": 8
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n   6 |     expect(1).toBe(1);\n   7 |   });\n>  8 |   test('later test', () => expect(1).toBe(2));\n     |                                      ^\n   9 | });\n  10 |\n    at /workspace/pass-skip.spec.js:8:38"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-29T04:05:51.775Z",
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/workspace/pass-skip.spec.js",
+                        "column": 38,
+                        "line": 8
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ca4ccfb1be76b96a41b7-0528693e98c5f9ad61f2",
+              "file": "pass-skip.spec.js",
+              "line": 8,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-29T04:05:47.626Z",
+    "duration": 4220.505,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 1
+  }
+}
