@@ -41,3 +41,25 @@ test('does not hide skipped-only tests behind a false zero failure rate', () => 
   assert.deepEqual(result.baselineOrder, ['passed', 'skipped']);
   assert.equal(result.ranking.find(x => x.testId === 'skipped').observedFailureRate, null);
 });
+
+test('documented ranking demo changes only investigation order when authentication changes', () => {
+  const records = require('../../examples/ranking-demo-runs.json');
+  const dependencies = require('../../examples/sample-dependencies.json');
+  const changedComponents = require('../../examples/sample-changed-components.json');
+  const unchanged = comparePriorities(records, dependencies);
+  const changed = comparePriorities(records, dependencies, { changedComponents });
+  const summary = result => result.ranking.map(row => [
+    row.testId, row.observedFailureRate, row.heuristicRank, row.failureRateRank,
+    row.priorityScore, row.rankDifference, row.executed, row.impactedComponents
+  ]);
+  assert.deepEqual(unchanged.baselineOrder, ['sample checkout', 'sample login']);
+  assert.deepEqual(changed.baselineOrder, unchanged.baselineOrder);
+  assert.deepEqual(summary(unchanged), [
+    ['sample checkout', 2 / 3, 1, 1, 51, 0, 3, []],
+    ['sample login', 1 / 3, 2, 2, 37, 0, 3, []]
+  ]);
+  assert.deepEqual(summary(changed), [
+    ['sample login', 1 / 3, 1, 2, 67, 1, 3, ['authentication']],
+    ['sample checkout', 2 / 3, 2, 1, 51, -1, 3, []]
+  ]);
+});

@@ -5,7 +5,7 @@ const globals = require('globals');
 module.exports = [
   { ignores: ['**/node_modules/**'] },
   {
-    files: ['bin/**/*.js', 'src/**/*.js', 'scripts/**/*.js', 'test/**/*.js', 'demo/browser/**/*.js', 'eslint.config.js', 'evaluation/**/*.js'],
+    files: ['bin/**/*.js', 'src/**/*.js', 'scripts/**/*.js', 'test/**/*.js', 'demo/browser/**/*.js', 'eslint.config.js', 'evaluation/**/*.js', 'examples/**/*.js'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'commonjs',

@@ -11,7 +11,7 @@ function walk(dir) {
     else if (entry.name.endsWith('.js')) files.push(path.relative(root, full));
   }
 }
-for (const dir of ['src', 'test', 'scripts', 'bin', 'demo/browser', 'evaluation']) {
+for (const dir of ['src', 'test', 'scripts', 'bin', 'demo/browser', 'evaluation', 'examples']) {
   if (fs.existsSync(path.join(root, dir))) walk(path.join(root, dir));
 }
 files.push('eslint.config.js');

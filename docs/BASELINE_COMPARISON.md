@@ -2,13 +2,32 @@
 
 The dependency-aware score is a transparent **investigation ordering**, not a validated predictor. This command compares its ranking with a simpler one that sorts observed tests by their historical failure rate.
 
-```bash
-npm run compare:priorities -- examples/sample-runs.json examples/sample-dependencies.json examples/sample-changed-components.json
+## Example: change the investigation order
+
+Use the same six synthetic test results and dependency map in both commands. Checkout failed twice in three executions; login failed once. Login maps to `authentication` and `session`, while checkout maps to `cart` and `payments`.
+
+Without a component change:
+
+```sh
+node bin/test-reliability-toolkit.js compare:priorities examples/ranking-demo-runs.json examples/sample-dependencies.json
 ```
 
-The output includes the baseline order, heuristic ranks, observed failure rates, execution counts, and rank differences. A positive rank difference means the heuristic placed the test **earlier** than the baseline, not that it performed better.
+After an authentication change:
 
-The sample data only contains invented login and checkout results. Sorting by observed failure rate places the mixed-outcome login test ahead of the passing checkout test; the change-aware heuristic also prioritizes login because the example changed component is `authentication`. **Agreement in this synthetic case does not validate the weights**.
+```sh
+node bin/test-reliability-toolkit.js compare:priorities examples/ranking-demo-runs.json examples/sample-dependencies.json examples/sample-changed-components.json
+```
+
+| Test | Observed failures | Failure-rate rank (both runs) | Score before change | Score after change | Rank after change |
+|---|---:|---:|---:|---:|---:|
+| Login | 1/3 (33.3%) | 2 | 37 | 67 | 1 |
+| Checkout | 2/3 (66.7%) | 1 | 51 | 51 | 2 |
+
+Without changed components, both methods put checkout first. Adding `authentication` changes only the login score: it gains 30 points for matching a changed component. The observed failure rates and baseline order remain unchanged. The heuristic now puts login first so the engineer can investigate a test touching the changed component before a historically less reliable test not mapped to that change.
+
+The output includes both ranks, observed failure rates, execution counts, changed components, and rank differences. A positive rank difference means the heuristic placed a test earlier, not that it performed better. For login, the second command returns `heuristicRank: 1`, `failureRateRank: 2`, `rankDifference: 1` and `priorityScore: 67`.
+
+These invented results demonstrate the scoring rule, not predictive accuracy, causality, or the effect of using it in production. All tests should still run according to the team's release policy.
 
 An unobserved test is placed last by the failure-rate baseline; the heuristic may rank it earlier if its dependency map matches a changed component. This makes the difference visible, but neither strategy can be called more accurate without independently labelled future outcomes.
 

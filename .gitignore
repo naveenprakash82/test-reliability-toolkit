@@ -32,3 +32,6 @@ npm-debug.log*
 # Playwright demo test artifacts
 test-results/
 playwright-report/
+
+# Example CI report artifacts
+reliability-report/

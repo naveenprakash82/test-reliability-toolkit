@@ -132,6 +132,13 @@ try {
   assert.ok(manifest && typeof manifest === 'object');
   const comparison = JSON.parse(run('compare:priorities', example('sample-runs.json'), example('sample-dependencies.json'), example('sample-changed-components.json')));
   assert.ok(comparison && typeof comparison === 'object');
+  const demoArgs = ['compare:priorities', example('ranking-demo-runs.json'), example('sample-dependencies.json')];
+  const before = JSON.parse(run(...demoArgs));
+  const after = JSON.parse(run(...demoArgs, example('sample-changed-components.json')));
+  assert.deepEqual(before.baselineOrder, ['sample checkout', 'sample login']);
+  assert.deepEqual(after.baselineOrder, before.baselineOrder);
+  assert.deepEqual(before.ranking.map(row => [row.testId, row.priorityScore]), [['sample checkout', 51], ['sample login', 37]]);
+  assert.deepEqual(after.ranking.map(row => [row.testId, row.priorityScore]), [['sample login', 67], ['sample checkout', 51]]);
   const bad = spawnSync(process.execPath, [bin, 'unknown-command'], { cwd, encoding: 'utf8' });
   assert.equal(bad.status, 1);
   assert.equal(bad.stdout, '');
