@@ -31,7 +31,11 @@ These invented results demonstrate the scoring rule, not predictive accuracy, ca
 
 An unobserved test is placed last by the failure-rate baseline; the heuristic may rank it earlier if its dependency map matches a changed component. This makes the difference visible, but neither strategy can be called more accurate without independently labelled future outcomes.
 
-## What a future evaluation needs
+## Public dataset evaluation
+
+The [public RAFT dataset evaluation](https://github.com/naveenprakash82/test-reliability-toolkit/tree/main/evaluation) compared both rankings using aggregate test outcomes under two resource conditions. Both retrieved 3 of 22 held-out mixed-outcome tests within the top 10 per project. The dataset has no component map, so the dependency signal could not be evaluated. This is not evidence of predictive superiority.
+
+## What a predictive evaluation would need
 
 1. Clearly specified CI runs with fixed time ordering; use only history available **before** a target run to rank tests.
 2. A reproducible, permitted dataset and documented missing/skip behavior.

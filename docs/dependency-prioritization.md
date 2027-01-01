@@ -5,7 +5,7 @@ This example combines a test's observed run history with an explicitly maintaine
 ## Run the example
 
 ```bash
-npm run prioritize -- examples/sample-runs.json examples/sample-dependencies.json examples/sample-changed-components.json
+node bin/test-reliability-toolkit.js prioritize examples/sample-runs.json examples/sample-dependencies.json examples/sample-changed-components.json
 ```
 
 Inputs are three JSON files:
@@ -27,13 +27,13 @@ The `priorityScore` adds four deliberately simple signals:
 * 30 points if the test maps to at least one changed component
 * Up to 10 points for the number of distinct mapped components
 
-This is a **heuristic ranking**, not a predicted probability of failure. These weights are not trained or validated on real world datasets. Tests with fewer than three executions are marked `insufficientEvidence`. Unknown failure frequency is returned as `null`, not zero.
+This is a **heuristic ranking**, not a predicted probability of failure. The weights are not trained or validated as a predictive model. Tests with fewer than three executions are marked `insufficientEvidence`. Unknown failure frequency is returned as `null`, not zero.
 
 A score must not be used as the sole reason to skip a test or block a release. Dependency maps can be incomplete and historical failures can have many unrelated causes.
 
-## Research direction
+## Dataset evaluation
 
-A future evaluation could compare test ordering against a simple baseline on an approved public dataset. Such an evaluation would need an explicit train/test split, recorded outcomes, reproducible scripts and clear reporting of any improvements or failures. Until then, avoid calling this a predictive model or claiming it mitigates flakiness.
+The [public RAFT dataset evaluation](https://github.com/naveenprakash82/test-reliability-toolkit/tree/main/evaluation) compared both rankings using aggregate test outcomes under two resource conditions. Both retrieved 3 of 22 held-out mixed-outcome tests within the top 10 per project. The dataset has no component map, so the dependency signal could not be evaluated. This is not evidence of predictive superiority.
 
 ## Privacy
 

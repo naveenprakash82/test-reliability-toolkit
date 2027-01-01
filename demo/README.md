@@ -12,7 +12,7 @@ npm exec --prefix demo/browser -- playwright install chromium --only-shell
 npm run test:browser
 ```
 
-The tests cover login and a local synthetic checkout flow. No real account or payment is involved. See the [browser tests](browser/test/specs/) and [investigation notes](../docs/flaky-tests.md). The proposed Playwright migration replaces the previously vulnerable WebdriverIO dependency tree while preserving all seven login and checkout scenarios. The demo remains separate from the installed reliability package. The browser audit is blocking again.
+The tests cover login and a local synthetic checkout flow. No real account or payment is involved. See the [browser tests](browser/test/specs/) and [investigation notes](../docs/flaky-tests.md). The demo is separate from the installed package.
 
 ## API contract example
 

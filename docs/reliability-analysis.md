@@ -5,7 +5,7 @@ The included analysis utility groups repeated test results by test name and reco
 ## Run the example
 
 ```bash
-npm run analyze -- examples/sample-runs.json
+node bin/test-reliability-toolkit.js analyze examples/sample-runs.json
 ```
 
 The sample contains synthetic demonstration results and does not describe any live production system.
@@ -33,11 +33,11 @@ Accepted outcomes are `passed`, `failed` and `skipped`. Duration is optional and
 
 Failure rate is the number of failed runs divided by passed plus failed runs. Skipped runs are reported separately. An average duration is provided only when at least one executed result includes a duration. The report also includes `durationSampleCount`, the number of executed runs with recorded durations, and `durationCoverage`, that count divided by all executed runs. If there are no executed runs, duration coverage is `null`. Skipped runs do not affect coverage, even if their records include a duration. An average based on incomplete timing data should not be interpreted as representative of all executions.
 
-## Limitations and next steps
+## Limitations
 
 This utility is a basic, transparent summary rather than a predictive model, a root cause analyzer or a novel statistical method. Mixed outcomes can result from test defects, application changes, infrastructure, data dependencies or other causes. It does not distinguish these sources.
 
-Useful further work would include a documented adapter for a widely used public test result format, benchmark comparisons on publicly available data and feedback from independent maintainers. Any study should record its dataset, methods, limitations and reproducible results before making claims about accuracy or utility.
+The [public RAFT dataset evaluation](https://github.com/naveenprakash82/test-reliability-toolkit/tree/main/evaluation) checked that aggregate counts are preserved and compared investigation rankings. It does not validate predictive accuracy or establish the causes of individual failures.
 
 ## Privacy
 

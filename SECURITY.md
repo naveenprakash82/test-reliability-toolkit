@@ -1,10 +1,12 @@
 # Security policy
 
-This repository contains experimental test analysis examples and is not a hosted service.
+A local CLI for investigating inconsistent test results in CI; not a hosted service.
 
 ## Reporting security issues
 
-Do not disclose credentials, exploitable private systems, or sensitive test artifacts in public GitHub issues. Contact the repository maintainer privately through the contact options on their GitHub profile before sharing vulnerability details.
+Do not disclose vulnerabilities, credentials, or sensitive test artifacts in public issues. If the repository offers **Report a vulnerability** under its Security tab, use that private reporting form. Otherwise, contact the maintainer privately via [their GitHub profile](https://github.com/naveenprakash82) to arrange a secure channel before sharing details.
+
+For repository administrators: enable private vulnerability reporting in Settings → Advanced Security (see [GitHub instructions](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)), then verify that the reporting form is available.
 
 For ordinary bugs and reproducible compatibility problems, open a GitHub issue with a synthetic example.
 

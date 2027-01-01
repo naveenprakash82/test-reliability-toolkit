@@ -2,7 +2,7 @@
   "name": "test-reliability-toolkit",
   "version": "1.1.0",
   "private": true,
-  "description": "Experimental toolkit for analyzing repeated test results and prioritizing reliability investigations",
+  "description": "A local CLI for investigating inconsistent test results in CI",
   "scripts": {
     "test": "npm run test:unit",
     "test:smoke": "npm --prefix demo/browser run test:smoke",
@@ -49,5 +49,14 @@
   "devDependencies": {
     "eslint": "10.17.0",
     "globals": "17.4.0"
-  }
+  },
+  "keywords": [
+    "test-reliability",
+    "flaky-tests",
+    "playwright",
+    "jest",
+    "maestro",
+    "junit",
+    "ci"
+  ]
 }

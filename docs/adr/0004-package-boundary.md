@@ -1,6 +1,6 @@
 # ADR 0004: Separate toolkit and optional QA demos
 
-**Status:** Proposed browser dependency change; package separation already implemented.
+**Status:** Proposed (package separation and browser migration are implemented).
 
 **Decision:** Package the CLI, analysis and reporter adapters with the small XML runtime dependency. Keep browser demos and their own lockfile separate. Replace the vulnerable optional WebdriverIO graph with pinned Playwright, preserving the existing fixture scenarios; leave the related consumer contract example outside the distributed core.
 
