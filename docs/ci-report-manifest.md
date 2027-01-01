@@ -2,13 +2,13 @@
 
 The toolkit analyzes local reports from separate executions. It does not download artifacts, infer whether executions are comparable, or maintain a history database.
 
-## Example: GitHub Actions with Playwright
+## 1. Copy the report workflow and script
 
 Start with a Playwright project whose dependencies and tests are already working. Copy [the workflow](../examples/github-actions/playwright-report.yml) to `.github/workflows/playwright-report.yml` and [the report script](../examples/github-actions/run-playwright-report.sh) to `scripts/run-playwright-report.sh` in that project. It uses Ubuntu, Node.js 22, the project's locked Playwright version and Chromium. Adjust the browser installation, workflow branch and project settings to match your suite. Do not add a second CI workflow if your existing test job can use the same report and upload steps.
 
-The script runs the native JSON reporter and writes `reliability-report/results.json` with a companion `provenance.json` containing the workflow run ID, originating attempt, job, commit, branch, reporter version, test command exit code and report hash. A failed test step stays failed; the conditional upload retains its nonempty report and provenance unless the workflow was canceled. Both JSON output environment variables are set for compatibility with older Playwright versions. The `--reporter=json` option replaces the project's configured reporters (for example, HTML). If you need those reports too, adapt the reporter configuration and verify the JSON path before using the upload step. Set retention and access according to your project's requirements; reports may contain sensitive test details.
+The workflow keeps failed test steps red and uploads a native JSON report and provenance when available.
 
-## Build a small history
+## 2. Download reports
 
 In the **test project** directory, with GitHub CLI authenticated for the repository:
 
@@ -29,7 +29,11 @@ Replace these illustrative IDs with your actual IDs. Keep the download directori
 node -e "console.log(require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync('history/1001-1/results.json')).digest('hex'))"
 ```
 
-Do not download confidential artifacts into a public repository. Create `history/manifest.json`:
+Do not download confidential artifacts into a public repository.
+
+## 3. Write the manifest
+
+Create `history/manifest.json`:
 
 ```json
 {
@@ -41,13 +45,23 @@ Do not download confidential artifacts into a public repository. Create `history
 }
 ```
 
-The manifest uses paths relative to its location. Run the analysis from the test project with a [locally installed toolkit CLI](GETTING_STARTED.md), or pass the manifest's absolute path to the executable in the toolkit checkout:
+The manifest uses paths relative to its location.
+
+## 4. Analyze
+
+Run the analysis from the test project with a [locally installed toolkit CLI](GETTING_STARTED.md), or pass the manifest's absolute path to the executable in the toolkit checkout:
 
 ```sh
 npm exec --offline -- test-reliability-toolkit analyze:manifest history/manifest.json
 ```
 
 Keep the source reports, provenance, manifest and analysis together. A test with one pass and one failure has a failure rate of 0.5 and insufficient evidence; this is not a prediction.
+
+## Reruns and troubleshooting
+
+### Reporter configuration and provenance
+
+The script runs the native JSON reporter and writes `reliability-report/results.json` with a companion `provenance.json` containing the workflow run ID, originating attempt, job, commit, branch, reporter version, test command exit code and report hash. A failed test step stays failed; the conditional upload retains its nonempty report and provenance unless the workflow was canceled. Both JSON output environment variables are set for compatibility with older Playwright versions. The `--reporter=json` option replaces the project's configured reporters (for example, HTML). If you need those reports too, adapt the reporter configuration and verify the JSON path before using the upload step. Set retention and access according to your project's requirements; reports may contain sensitive test details.
 
 ### Reruns and gaps
 
@@ -82,8 +96,8 @@ The rehearsal uses temporary projects with real Playwright 1.40.0, 1.43.0, 1.44.
 The [synthetic Jest manifest](../examples/report-manifest.json) and [synthetic JUnit manifest](../examples/junit-report-manifest.json) can be run from the toolkit checkout:
 
 ```sh
-npm run analyze:manifest -- examples/report-manifest.json
-npm run analyze:manifest -- examples/junit-report-manifest.json
+node bin/test-reliability-toolkit.js analyze:manifest examples/report-manifest.json
+node bin/test-reliability-toolkit.js analyze:manifest examples/junit-report-manifest.json
 ```
 
 - One format per manifest (`jest`, `playwright` or `junit`); distinct run IDs and relative paths within the manifest directory; 1–100 runs.

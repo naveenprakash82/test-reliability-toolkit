@@ -15,7 +15,7 @@ npm ci
 node bin/test-reliability-toolkit.js analyze:batch junit maestro-pass test/fixtures/maestro-android/pass.xml maestro-fail test/fixtures/maestro-android/fail.xml
 ```
 
-These are real Maestro JUnit reports from a [controlled Android API 34 emulator run](https://github.com/naveenprakash82/test-reliability-toolkit/actions/runs/50358998397), with one successful flow and one deliberately failing flow. The same test appears in both reports. The CLI returns:
+These are real Maestro JUnit reports from a [controlled Android API 34 emulator run](https://github.com/naveenprakash82/test-reliability-toolkit/actions/runs/50358998397), with one successful flow and one deliberately failing flow. The same test appears in both reports. The output includes:
 
 ```json
 {

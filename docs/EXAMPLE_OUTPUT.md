@@ -5,7 +5,7 @@ The examples on this page use invented inputs. The repository also includes labe
 ## Run-history summary
 
 ```bash
-npm run analyze -- examples/sample-runs.json
+node bin/test-reliability-toolkit.js analyze examples/sample-runs.json
 ```
 
 The output includes two test summaries:
@@ -20,13 +20,13 @@ The utility emits JSON with additional fields, including `skipped`, `durationSam
 ## Dependency-based priority
 
 ```bash
-npm run prioritize -- examples/sample-runs.json examples/sample-dependencies.json examples/sample-changed-components.json
+node bin/test-reliability-toolkit.js prioritize examples/sample-runs.json examples/sample-dependencies.json examples/sample-changed-components.json
 ```
 
 The synthetic component change list contains `authentication`. The `sample login` test maps to that component and has mixed pass/fail outcomes, so the current heuristic ranks it above `sample checkout`. The score is an ordering aid only.
 
 The component dependencies are entered manually. The tool neither scans source code nor confirms that a component change caused a failure.
 
-## Useful next validation
+## Dataset evaluation
 
-Use one known public or synthetic set of repeated test runs to compare a simple failure-frequency ordering with the dependency-aware ordering. Record the dataset, exact scoring configuration, results, and cases where either approach performs worse. Do not describe the ranking as predictive or statistically validated before completing that evaluation.
+The [public RAFT dataset evaluation](https://github.com/naveenprakash82/test-reliability-toolkit/tree/main/evaluation) compared both rankings using aggregate test outcomes under two resource conditions. Both retrieved 3 of 22 held-out mixed-outcome tests within the top 10 per project. The dataset has no component map, so the dependency signal could not be evaluated. This is not evidence of predictive superiority.

@@ -24,9 +24,9 @@ npm exec --prefix demo/browser -- playwright install chromium --only-shell
 npm run test:browser
 ```
 
-The unrelated browser and contract examples are documented under [demo/](https://github.com/naveenprakash82/test-reliability-toolkit/tree/main/demo).
+The optional browser and contract examples are documented under [demo/](https://github.com/naveenprakash82/test-reliability-toolkit/tree/main/demo).
 
-Run the analyzer with `npm run analyze -- examples/sample-runs.json`. Try the dependency ranking example with `npm run prioritize -- examples/sample-runs.json examples/sample-dependencies.json examples/sample-changed-components.json`.
+Run the analyzer with `node bin/test-reliability-toolkit.js analyze examples/sample-runs.json`. Try the dependency ranking example with `node bin/test-reliability-toolkit.js prioritize examples/sample-runs.json examples/sample-dependencies.json examples/sample-changed-components.json`.
 
 ## Pull requests
 

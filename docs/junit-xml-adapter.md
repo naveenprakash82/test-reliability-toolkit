@@ -6,11 +6,11 @@ The JUnit XML converter reads a deliberately limited subset of local JUnit-style
 
 ```bash
 npm ci
-npm run --silent junit:convert -- ci-001 examples/sample-junit-report.xml > converted.json
-npm run analyze -- converted.json
+node bin/test-reliability-toolkit.js junit:convert ci-001 examples/sample-junit-report.xml > converted.json
+node bin/test-reliability-toolkit.js analyze converted.json
 ```
 
-The converter preserves the supplied run ID exactly and assigns it to each record. A test identifier combines the suite name, testcase class name (or suite name if omitted), and testcase name. The same identifier must be unique within one report.
+The converter preserves the supplied run ID exactly and assigns it to each record. A test identifier combines the suite name, testcase class name (or suite name if omitted), and testcase name. The same identifier must be unique within one report. Names containing ` :: ` (including the spaces) are reserved and reject the entire report. Literal `::` without those spaces is supported when the derived identity is unambiguous.
 
 ## Supported XML
 

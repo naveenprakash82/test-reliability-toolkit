@@ -5,15 +5,15 @@ This adapter converts Jest JSON `testResults[].assertionResults[]` into the inpu
 ## Convert a report
 
 ```bash
-node src/reliability/jestJsonCli.js run-001 examples/sample-jest-results.json > jest-records.json
-npm run analyze -- jest-records.json
+node bin/test-reliability-toolkit.js jest:convert run-001 examples/sample-jest-results.json > jest-records.json
+node bin/test-reliability-toolkit.js analyze jest-records.json
 ```
 
-Use a different run ID for each actual execution. Combine the JSON arrays from separate executions before analyzing repeated results.
+Use a different run ID for each actual execution. Use [`analyze:batch`](batch-analysis.md) to compare several runs.
 
 ## Supported fields
 
-Each suite must have a nonempty `name` and `assertionResults` array. Each assertion requires `fullName` and `status`. The adapter preserves `passed` and `failed`, and converts `pending`, `todo`, `disabled`, and `skipped` to `skipped`. Optional `duration` values are milliseconds. Suite names and assertion names together form the test identifier.
+Each suite must have a nonempty `name` and `assertionResults` array. Each assertion requires `fullName` and `status`. The adapter preserves `passed` and `failed`, and converts `pending`, `todo`, `disabled`, and `skipped` to `skipped`. Optional `duration` values are milliseconds. Suite names and assertion names together form the test identifier. Names containing ` :: ` (including the spaces) are reserved and reject the entire report. Literal `::` without those spaces is supported when the derived identity is unambiguous.
 
 ## Retry evidence
 

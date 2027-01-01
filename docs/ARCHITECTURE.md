@@ -35,7 +35,7 @@ A component map is explicit input, not inferred from source code. The priority s
 
 ### Keep installation small
 
-The core package contains the CLI, adapters, analyzer and ranking logic. Its XML parser is the only direct runtime dependency. The optional browser demonstration remains separately installed; PR #16 proposes migrating it from WebdriverIO to Playwright to resolve transitive advisories. The package smoke test packs and installs the tarball in a clean consumer directory, then runs the CLI on known inputs.
+The core package contains the CLI, adapters, analyzer and ranking logic. Its XML parser is the only direct runtime dependency. The optional browser demo uses Playwright and is installed separately. The package smoke test packs and installs the tarball in a clean consumer directory, then runs the CLI on known inputs.
 
 ## Source layout
 
